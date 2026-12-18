@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit IV: Semisolid Dosage Forms &amp; Suppositories | AGCOP Satara</title>
+  <style>
+    :root {
+      --crimson: #991b1b;
+      --crimson-dark: #7f1d1d;
+      --crimson-soft: #fef2f2;
+      --navy: #1e3a8a;
+      --royal: #1d4ed8;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg-page: #f8fafc;
+      --emerald-bg: #dcfce7;
+      --emerald-text: #166534;
+      --amber-bg: #fef3c7;
+      --amber-text: #92400e;
+      --rose-bg: #fee2e2;
+      --rose-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg-page); color: var(--slate-900); line-height: 1.65; }
+
+    .inst-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--slate-200);
+      padding: 16px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 16px; }
+    .logo-box {
+      width: 68px; height: 68px; border-radius: 10px;
+      border: 1px solid var(--slate-200); display: flex;
+      align-items: center; justify-content: center; background: #fff; overflow: hidden;
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+    .trust-name { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--crimson); text-transform: uppercase; }
+    .college-name { font-size: 22px; font-weight: 800; color: var(--slate-900); line-height: 1.2; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .pill { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+    .pill-blue { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .pill-rose { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+    .pill-green { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+
+    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .portal-bar { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .portal-tag { background: var(--slate-900); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.05em; }
+    .btn-report {
+      background: var(--royal); color: #fff; border: none; padding: 8px 14px;
+      border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .btn-report:hover { background: var(--navy); }
+
+    .nav-wrapper { background: #fff; border-bottom: 1px solid var(--slate-200); padding: 12px 24px; }
+    .nav-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 8px; }
+    .nav-row:last-child { margin-bottom: 0; }
+    .nav-btn {
+      background: #fff; border: 1px solid var(--slate-200); color: var(--slate-700);
+      padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--slate-100); }
+    .nav-btn.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+    .nav-btn.sub-tab.active { background: var(--slate-900); color: #fff; border-color: var(--slate-900); }
+
+    .container { max-width: 1240px; margin: 24px auto; padding: 0 20px; }
+    .section-view { display: none; }
+    .section-view.active { display: block; }
+
+    .hero-banner {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 12px;
+      padding: 20px 24px; margin-bottom: 20px;
+    }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; color: var(--crimson); text-transform: uppercase; letter-spacing: 0.06em; }
+    .hero-title { font-size: 22px; font-weight: 800; color: var(--slate-900); margin: 4px 0; }
+    .hero-sub { font-size: 14px; color: var(--slate-600); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px; }
+    .card {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 12px;
+      padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); margin-bottom: 18px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; color: var(--slate-900); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .lecture-block { border-left: 4px solid var(--crimson); padding-left: 16px; margin-bottom: 24px; }
+    .sub-heading { font-size: 15px; font-weight: 700; color: var(--navy); margin: 14px 0 8px 0; }
+    .def-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid var(--royal);
+      padding: 12px 16px; border-radius: 8px; margin: 10px 0; font-size: 14px;
+    }
+    .def-label { font-weight: 800; color: var(--navy); text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em; display: block; margin-bottom: 3px; }
+    .bt-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: #e0e7ff; color: #3730a3; white-space: nowrap; }
+    ul.clean-list, ol.clean-list { margin: 8px 0 12px 22px; font-size: 14px; }
+    ul.clean-list li, ol.clean-list li { margin-bottom: 6px; }
+
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+    th, td { border: 1px solid var(--slate-200); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--slate-100); font-weight: 700; color: var(--slate-900); }
+
+    .diagram-box {
+      background: #ffffff; border: 1px dashed #94a3b8; border-radius: 10px;
+      padding: 16px; margin: 14px 0; text-align: center; overflow-x: auto;
+    }
+
+    .student-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; background: #fff; padding: 16px; border-radius: 12px;
+      border: 1px solid var(--slate-200); margin-bottom: 18px;
+    }
+    .input-group label { display: block; font-size: 12px; font-weight: 700; color: var(--slate-700); margin-bottom: 4px; }
+    .input-group input, .input-group select, textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;
+    }
+    .q-card { border: 1px solid var(--slate-200); border-radius: 10px; padding: 16px; margin-bottom: 14px; background: #fff; }
+    .opt-btn {
+      display: block; width: 100%; text-align: left; padding: 10px 14px; margin: 6px 0;
+      border: 1px solid var(--slate-200); border-radius: 8px; background: #fff;
+      cursor: pointer; font-size: 14px; transition: 0.15s;
+    }
+    .opt-btn:hover { background: var(--slate-100); }
+    .opt-btn.selected-correct { background: var(--emerald-bg); border-color: #22c55e; color: var(--emerald-text); font-weight: 700; }
+    .opt-btn.selected-wrong { background: var(--rose-bg); border-color: #ef4444; color: var(--rose-text); }
+    .opt-btn.self-corrected { background: var(--amber-bg); border-color: #f59e0b; color: var(--amber-text); font-weight: 700; }
+
+    .scaffold-box {
+      display: none; margin-top: 10px; padding: 12px; border-radius: 8px;
+      background: #eff6ff; border: 1px solid #93c5fd; font-size: 13.5px; color: #1e3a8a;
+    }
+    .status-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .st-first { background: var(--emerald-bg); color: var(--emerald-text); }
+    .st-corrected { background: var(--amber-bg); color: var(--amber-text); }
+    .st-pending { background: var(--rose-bg); color: var(--rose-text); }
+
+    @media print {
+      .nav-wrapper, .btn-report, .no-print { display: none !important; }
+      .section-view { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="inst-header">
+    <div class="brand-left">
+      <div class="logo-box">
+        <img src="sawkar-logo.png" alt="Institute Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <svg style="display:none; width:56px; height:56px;" viewBox="0 0 100 100">
+          <path d="M15 10 H85 V52 C85 75 50 92 50 92 C50 92 15 75 15 52 Z" fill="#b91c1b" stroke="#1e293b" stroke-width="3"/>
+          <rect x="20" y="28" width="60" height="22" fill="#ffffff"/>
+          <text x="50" y="42" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#0f172a">SAWKAR</text>
+          <text x="50" y="70" font-size="8" font-weight="bold" text-anchor="middle" fill="#ffffff">AGCOP</text>
+        </svg>
+      </div>
+      <div>
+        <div class="trust-name">SAMARTH EDUCATION TRUST'S</div>
+        <div class="college-name">Arvind Gavali College of Pharmacy, Satara</div>
+        <div class="badge-row">
+          <span class="pill pill-blue">Department of Pharmaceutics</span>
+          <span class="pill pill-rose">First-Year B.Pharm (PCI &amp; NEP 2020 Aligned)</span>
+          <span class="pill pill-green">Mentor: Dr. K. M. Karande</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="portal-bar">
+        <span class="portal-tag">STUDENT LEARNING PORTAL</span>
+        <span>Academic Year:</span>
+        <select id="acadYear" style="padding:4px 8px; border-radius:6px; border:1px solid #cbd5e1;">
+          <option value="2026-27" selected>2026-27</option>
+          <option value="2027-28">2027-28</option>
+        </select>
+      </div>
+      <button class="btn-report" onclick="switchTab('tab-report')">
+        Official CO-PO &amp; Progress Report
+      </button>
+    </div>
+  </header>
+
+  <nav class="nav-wrapper">
+    <div class="nav-row">
+      <button class="nav-btn active" onclick="switchTab('tab-syllabus', this)">Syllabus &amp; COs</button>
+      <button class="nav-btn" onclick="switchTab('tab-study', this)">Lecture-Wise Study &amp; Definitions</button>
+      <button class="nav-btn" onclick="switchTab('tab-visuals', this)">Concept Maps &amp; Visuals</button>
+      <button class="nav-btn" onclick="switchTab('tab-assess', this)">Adaptive Assessment</button>
+      <button class="nav-btn" onclick="switchTab('tab-feedback', this)">Feedback &amp; NEP Log</button>
+      <button class="nav-btn" onclick="switchTab('tab-exit', this)">Course Exit Survey</button>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn sub-tab" onclick="switchTab('tab-copo', this)">CO-PO Attainment</button>
+      <button class="nav-btn sub-tab" onclick="switchTab('tab-ledger', this)">Wrong-to-Right Audit Ledger</button>
+      <button class="nav-btn sub-tab" onclick="switchTab('tab-report', this)">Cumulative Student Report</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- TAB 1: SYLLABUS & LESSON PLAN IMPLEMENTATION -->
+    <section id="tab-syllabus" class="section-view active">
+      <div class="hero-banner">
+        <div class="hero-eyebrow">B.PHARM &bull; PHARMACEUTICS-I (THEORY) &bull; UNIT IV (6 LECTURE HOURS)</div>
+        <div class="hero-title">Semisolid Dosage Forms: Ointments, Creams, Pastes, Gels &amp; Suppositories</div>
+        <div class="hero-sub">Aligned with NEP 2020 Competency-Based Learning &amp; Topical/Rectal Formulation Principles.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Course Objectives &amp; CO4 Alignment</div>
+          <p style="font-size:14px; margin-bottom:10px;"><strong>Objective:</strong> Build understanding of semisolid dosage forms—including bases, skin/mucosal penetration factors, preparation and evaluation of ointments, creams, pastes, gels, and suppositories—along with safe patient counseling.</p>
+          <div class="def-box">
+            <span class="def-label">Target Course Outcome (CO4)</span>
+            Upon completing Unit IV, students will be able to <strong>classify semisolid dosage forms and suppositories, select suitable bases, explain factors affecting drug penetration, and outline preparation and evaluation principles</strong> (BT2–BT4).
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Unit IV Lesson Plan Implementation (Lectures 25–30)</div>
+          <table>
+            <thead>
+              <tr><th>Lect.</th><th>Syllabus Topic</th><th>Bloom's</th><th>Classroom / NEP 2020 Implementation</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>L25–L26</td><td>Ointments &amp; Creams: Bases (Oleaginous, Absorption, Water-Removable, Water-Soluble) &amp; Skin Penetration Factors</td><td>BT2–BT4</td><td>Compare greasy vs. washable bases and map how drug lipophilicity, skin hydration, and occlusion affect percutaneous absorption.</td></tr>
+              <tr><td>L27–L28</td><td>Pastes &amp; Gels: Composition, Rheological/Consistency Traits &amp; Topical Uses</td><td>BT2–BT3</td><td>Contrast high-solid stiff pastes (protective/absorptive) with 3D structured gels (cooling, non-greasy).</td></tr>
+              <tr><td>L29–L30</td><td>Suppositories: Types (Rectal/Vaginal), Bases (Cocoa Butter, PEG, Glycerinated Gelatin), Mould Calibration &amp; Evaluation</td><td>BT2–BT4</td><td>Discuss melting vs. dissolution release mechanisms, displacement value/mould calibration concepts, and storage/insertion counseling.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LECTURE-WISE STUDY NOTES -->
+    <section id="tab-study" class="section-view">
+      <div class="hero-banner">
+        <div class="hero-eyebrow">STRUCTURED STUDY MODULE &bull; DEFINITIONS &amp; TABLES</div>
+        <div class="hero-title">Unit IV Complete Semisolid &amp; Suppository Repository</div>
+        <div class="hero-sub">Written in clear, simple English with formal definitions, structured tables, and practical formulation points.</div>
+      </div>
+
+      <div class="card lecture-block">
+        <div class="card-title">
+          <span>1. Ointments, Creams &amp; Skin Penetration Factors (Lectures 25–26)</span>
+          <span class="bt-badge">BT2–BT4 &bull; CO4</span>
+        </div>
+
+        <div class="def-box">
+          <span class="def-label">Formal Definitions — Ointments, Creams &amp; Percutaneous Absorption</span>
+          <strong>Ointment:</strong> A semisolid dosage form intended for external application to the skin or mucous membranes that usually contains a drug dissolved, suspended, or emulsified in an ointment base.<br/>
+          <strong>Cream:</strong> A semisolid emulsion (either oil-in-water [O/W] or water-in-oil [W/O]) containing one or more medicaments, designed for easy spreading and skin or mucosal application.<br/>
+          <strong>Percutaneous Absorption:</strong> The passage of a topically applied drug across the outer stratum corneum barrier and deeper skin layers into the systemic circulation.
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>Ointment / Semisolid Base Class</th><th>Typical Examples</th><th>Key Properties &amp; Simple Use</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Oleaginous (Hydrocarbon) Bases</strong></td>
+              <td>White petrolatum (Vaseline), liquid paraffin, yellow/white ointment</td>
+              <td>Anhydrous, greasy, water-insoluble, and occlusive; traps skin moisture and resists washing off easily.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Absorption Bases</strong></td>
+              <td>Anhydrous lanolin (wool fat), hydrophilic petrolatum</td>
+              <td>Can absorb water or aqueous solutions to form W/O emulsions; moderately occlusive and helpful for incorporating aqueous drugs.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Water-Removable Bases</strong></td>
+              <td>O/W cream bases (e.g., emulsifying wax / cetomacrogol creams)</td>
+              <td>Behave like O/W emulsions; easily washed off with water, non-greasy, and well accepted by patients.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Water-Soluble Bases</strong></td>
+              <td>Polyethylene glycol (PEG) ointments (mixtures of high and low MW PEGs)</td>
+              <td>Greasy-free, water-soluble, and easily washed off; can interact with certain drugs or preservatives and draw moisture.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4 class="sub-heading">Factors Influencing Drug Penetration Through Skin</h4>
+        <ul class="clean-list">
+          <li><strong>Physicochemical Drug Properties:</strong> Balanced lipophilicity/hydrophilicity, low molecular weight, and unionized form cross the lipid-rich <em>stratum corneum</em> more readily than large ionized molecules.</li>
+          <li><strong>Base &amp; Vehicle Selection:</strong> Drug release depends on affinity between drug and base—if a drug has too high an affinity for the base, it stays in the base instead of partitioning into skin.</li>
+          <li><strong>Skin Condition, Hydration &amp; Occlusion:</strong> Hydrated, warm, or thin/damaged skin increases permeability; occlusive bases increase stratum corneum hydration and penetration.</li>
+        </ul>
+      </div>
+
+      <div class="card lecture-block">
+        <div class="card-title">
+          <span>2. Pastes &amp; Gels (Lectures 27–28)</span>
+          <span class="bt-badge">BT2–BT3 &bull; CO4</span>
+        </div>
+
+        <div class="def-box">
+          <span class="def-label">Formal Definitions — Pastes &amp; Gels</span>
+          <strong>Paste:</strong> A semisolid preparation containing a high proportion of finely powdered insoluble solids (often 20–50% or more, such as zinc oxide and starch) dispersed in a fatty or aqueous base, making it stiffer, less greasy, and more protective/absorptive than a typical ointment.<br/>
+          <strong>Gel:</strong> A semisolid system consisting of a liquid phase trapped within a three-dimensional polymeric or colloidal network (matrix) that gives structural stiffness at rest and may thin or spread easily upon shear.
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>Feature</th><th>Pastes</th><th>Gels</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Solid / Network Content</strong></td><td>High concentration of insoluble powders (e.g., zinc oxide paste)</td><td>Liquid phase held in a gelling polymer/colloid network (e.g., carbomer, HPMC)</td></tr>
+            <tr><td><strong>Consistency &amp; Feel</strong></td><td>Stiffer, denser, less penetrating; remains as a protective/absorptive barrier</td><td>Cooling, clear/translucent or opalescent, non-greasy, easily washed off</td></tr>
+            <tr><td><strong>Common Applications</strong></td><td>Protective skin barriers, absorbing exudates/moisture</td><td>Topical anti-inflammatory, analgesic, acne, or mucosal preparations</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card lecture-block">
+        <div class="card-title">
+          <span>3. Suppositories: Types, Bases, Preparation &amp; Evaluation (Lectures 29–30)</span>
+          <span class="bt-badge">BT2–BT4 &bull; CO4</span>
+        </div>
+
+        <div class="def-box">
+          <span class="def-label">Formal Definition — Suppository</span>
+          <strong>Suppository:</strong> A solid single-dose medicated preparation of suitable shape, size, and consistency designed for insertion into body cavities other than the mouth—most commonly the <strong>rectum</strong> (rectal suppositories) or <strong>vagina</strong> (pessaries/vaginal suppositories)—where it melts, softens, or dissolves at body temperature to exert local or systemic action.
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>Suppository Base</th><th>Examples</th><th>Release Mechanism &amp; Key Considerations</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fatty / Oleaginous Bases</strong></td>
+              <td>Theobroma oil (cocoa butter), hydrogenated vegetable oils, hard fat</td>
+              <td>Melts near body temperature (~34–36&deg;C); cocoa butter shows polymorphism (unstable &gamma;/&alpha; forms if overheated, so heat gently below ~35–37&deg;C and cool evenly).</td>
+            </tr>
+            <tr>
+              <td><strong>Water-Soluble / Water-Miscible Bases</strong></td>
+              <td>Macrogol / Polyethylene Glycol (PEG) blends, glycerinated gelatin</td>
+              <td>Dissolves or disperses in cavity fluids rather than relying on melting; PEGs do not require refrigeration, though may cause mild irritation or slow release if high MW dominates.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4 class="sub-heading">Preparation, Mould Calibration &amp; Quality Evaluation</h4>
+        <ul class="clean-list">
+          <li><strong>Mould Calibration &amp; Displacement Value:</strong> Because a dense drug or powder displaces part of the base volume, pharmacists calibrate moulds with plain base and account for displacement/density factors so each suppository has the intended weight and drug dose.</li>
+          <li><strong>Common Preparation Methods:</strong> Fusion (moulding by heat and solidification) is widely used; compression moulding and hand rolling are also classic techniques depending on base and drug stability.</li>
+          <li><strong>Key Evaluation Parameters:</strong> Appearance/shape, weight variation, <em>melting/softening time</em> (for fatty bases) or <em>dissolution/disintegration time</em> (for water-soluble bases), mechanical strength/hardness, and drug content/assay.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TAB 3: STATIC SVG VISUALS -->
+    <section id="tab-visuals" class="section-view">
+      <div class="hero-banner">
+        <div class="hero-eyebrow">STATIC VISUAL COGNITION &bull; SEMISOLID &amp; SUPPOSITORY SYSTEMS</div>
+        <div class="hero-title">Unit IV Static Diagrams &amp; Comparison Charts</div>
+        <div class="hero-sub">Static diagrams illustrating semisolid dosage form types and suppository release pathways.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Static Diagram 1: Semisolid Dosage Forms Overview</div>
+        <div class="diagram-box">
+          <svg width="780" height="210" viewBox="0 0 780 210">
+            <rect x="240" y="10" width="300" height="38" rx="8" fill="#991b1b"/>
+            <text x="390" y="34" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">SEMISOLID DOSAGE FORMS</text>
+
+            <line x1="390" y1="48" x2="390" y2="74" stroke="#475569" stroke-width="2"/>
+            <line x1="105" y1="74" x2="675" y2="74" stroke="#475569" stroke-width="2"/>
+            <line x1="105" y1="74" x2="105" y2="98" stroke="#475569" stroke-width="2"/>
+            <line x1="295" y1="74" x2="295" y2="98" stroke="#475569" stroke-width="2"/>
+            <line x1="485" y1="74" x2="485" y2="98" stroke="#475569" stroke-width="2"/>
+            <line x1="675" y1="74" x2="675" y2="98" stroke="#475569" stroke-width="2"/>
+
+            <rect x="20" y="98" width="170" height="96" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+            <text x="105" y="120" fill="#1e3a8a" font-size="12" font-weight="bold" text-anchor="middle">Ointments</text>
+            <text x="105" y="140" fill="#0f172a" font-size="10.5" text-anchor="middle">Oleaginous, Absorption,</text>
+            <text x="105" y="156" fill="#0f172a" font-size="10.5" text-anchor="middle">Water-Removable,</text>
+            <text x="105" y="172" fill="#0f172a" font-size="10.5" text-anchor="middle">Water-Soluble bases</text>
+
+            <rect x="210" y="98" width="170" height="96" rx="8" fill="#ecfdf5" stroke="#059669"/>
+            <text x="295" y="120" fill="#065f46" font-size="12" font-weight="bold" text-anchor="middle">Creams</text>
+            <text x="295" y="140" fill="#0f172a" font-size="10.5" text-anchor="middle">Semisolid emulsions</text>
+            <text x="295" y="156" fill="#0f172a" font-size="10.5" text-anchor="middle">(O/W or W/O)</text>
+            <text x="295" y="172" fill="#0f172a" font-size="10.5" text-anchor="middle">Easy spreading</text>
+
+            <rect x="400" y="98" width="170" height="96" rx="8" fill="#fffbeb" stroke="#d97706"/>
+            <text x="485" y="120" fill="#92400e" font-size="12" font-weight="bold" text-anchor="middle">Pastes</text>
+            <text x="485" y="140" fill="#0f172a" font-size="10.5" text-anchor="middle">High insoluble powder</text>
+            <text x="485" y="156" fill="#0f172a" font-size="10.5" text-anchor="middle">Stiff, protective,</text>
+            <text x="485" y="172" fill="#0f172a" font-size="10.5" text-anchor="middle">&amp; moisture-absorbing</text>
+
+            <rect x="590" y="98" width="170" height="96" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+            <text x="675" y="120" fill="#5b21b6" font-size="12" font-weight="bold" text-anchor="middle">Gels</text>
+            <text x="675" y="140" fill="#0f172a" font-size="10.5" text-anchor="middle">Liquid in 3D polymer</text>
+            <text x="675" y="156" fill="#0f172a" font-size="10.5" text-anchor="middle">or colloidal network;</text>
+            <text x="675" y="172" fill="#0f172a" font-size="10.5" text-anchor="middle">cooling &amp; non-greasy</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Static Diagram 2: Suppository Base Types &amp; Drug Release Pathways</div>
+        <div class="diagram-box">
+          <svg width="780" height="145" viewBox="0 0 780 145">
+            <rect x="20" y="20" width="230" height="105" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+            <text x="135" y="44" fill="#9a3412" font-size="12" font-weight="bold" text-anchor="middle">Fatty Bases (e.g., Cocoa Butter)</text>
+            <text x="135" y="66" fill="#0f172a" font-size="10.5" text-anchor="middle">Melts at body temperature</text>
+            <text x="135" y="84" fill="#0f172a" font-size="10.5" text-anchor="middle">Watch polymorphism / overheating</text>
+            <text x="135" y="102" fill="#9a3412" font-size="10" font-weight="bold" text-anchor="middle">Release: Melting &amp; Partitioning</text>
+
+            <rect x="275" y="20" width="230" height="105" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+            <text x="390" y="44" fill="#1e3a8a" font-size="12" font-weight="bold" text-anchor="middle">Water-Soluble / PEG Bases</text>
+            <text x="390" y="66" fill="#0f172a" font-size="10.5" text-anchor="middle">Dissolves in mucosal fluids</text>
+            <text x="390" y="84" fill="#0f172a" font-size="10.5" text-anchor="middle">Higher melting point; no fridge needed</text>
+            <text x="390" y="102" fill="#1e40af" font-size="10" font-weight="bold" text-anchor="middle">Release: Dissolution in Fluid</text>
+
+            <rect x="530" y="20" width="230" height="105" rx="8" fill="#ecfdf5" stroke="#059669"/>
+            <text x="645" y="44" fill="#065f46" font-size="12" font-weight="bold" text-anchor="middle">Therapeutic Goal</text>
+            <text x="645" y="66" fill="#0f172a" font-size="10.5" text-anchor="middle">Local action (e.g., hemorrhoids)</text>
+            <text x="645" y="84" fill="#0f172a" font-size="10.5" text-anchor="middle">OR Systemic absorption (rectal)</text>
+            <text x="645" y="102" fill="#047857" font-size="10" font-weight="bold" text-anchor="middle">Eval: Melting / Dissolution / Assay</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ADAPTIVE ASSESSMENT -->
+    <section id="tab-assess" class="section-view">
+      <div class="hero-banner">
+        <div class="hero-eyebrow">FORMATIVE &amp; SUMMATIVE EVALUATION &bull; ADAPTIVE SCAFFOLDING</div>
+        <div class="hero-title">Unit IV Competency Assessment &amp; Progress Tracker</div>
+        <div class="hero-sub">Complete the questions below. If a question is missed, review the guided hint and re-attempt.</div>
+      </div>
+
+      <div class="student-bar">
+        <div class="input-group">
+          <label>Student Full Name</label>
+          <input type="text" id="stuName" placeholder="e.g., Sneha Jadhav" oninput="saveStudentMeta()"/>
+        </div>
+        <div class="input-group">
+          <label>Roll Number / PRN</label>
+          <input type="text" id="stuRoll" placeholder="e.g., BPH-2026-014" oninput="saveStudentMeta()"/>
+        </div>
+        <div class="input-group">
+          <label>Division / Batch</label>
+          <select id="stuBatch" onchange="saveStudentMeta()">
+            <option value="Batch A">First Year B.Pharm - Batch A</option>
+            <option value="Batch B">First Year B.Pharm - Batch B</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="quizContainer"></div>
+    </section>
+
+    <!-- TAB 5: FEEDBACK & NEP LOG -->
+    <section id="tab-feedback" class="section-view">
+      <div class="card">
+        <div class="card-title">NEP 2020 Experiential Reflection &amp; Student Feedback Log</div>
+        <div class="input-group" style="margin-bottom:12px;">
+          <label>1. How does choosing between an oleaginous base, a water-removable cream base, a paste, or a gel depend on the skin site and intended effect?</label>
+          <textarea id="fbReflection" rows="3" placeholder="Write your reflection here..."></textarea>
+        </div>
+        <div class="input-group" style="margin-bottom:12px;">
+          <label>2. Clarity of Unit IV Notes &amp; Static Diagrams (1–5)</label>
+          <select id="fbRating">
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Very Good</option>
+            <option value="3">3 - Good</option>
+            <option value="2">2 - Fair</option>
+            <option value="1">1 - Needs Improvement</option>
+          </select>
+        </div>
+        <button class="btn-report" onclick="saveFeedback()">Save Reflection to Student Report</button>
+        <span id="fbSavedMsg" style="margin-left:12px; font-size:13px; color:#047857; font-weight:700;"></span>
+      </div>
+    </section>
+
+    <!-- TAB 6: COURSE EXIT SURVEY -->
+    <section id="tab-exit" class="section-view">
+      <div class="card">
+        <div class="card-title">Unit IV Course Outcome (CO4) Exit Survey</div>
+        <table>
+          <thead>
+            <tr><th>Competency Statement (Aligned to CO4)</th><th>Self-Rating (1–5)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>I can classify ointment bases (oleaginous, absorption, water-removable, water-soluble) and explain factors affecting skin penetration.</td>
+              <td><select id="exit1"><option value="5">5 - Strongly Agree</option><option value="4">4 - Agree</option><option value="3">3 - Neutral</option><option value="2">2 - Disagree</option></select></td>
+            </tr>
+            <tr>
+              <td>I can distinguish pastes and gels in terms of composition, consistency, and topical uses.</td>
+              <td><select id="exit2"><option value="5">5 - Strongly Agree</option><option value="4">4 - Agree</option><option value="3">3 - Neutral</option><option value="2">2 - Disagree</option></select></td>
+            </tr>
+            <tr>
+              <td>I can explain suppository bases, preparation principles, and quality evaluation tests.</td>
+              <td><select id="exit3"><option value="5">5 - Strongly Agree</option><option value="4">4 - Agree</option><option value="3">3 - Neutral</option><option value="2">2 - Disagree</option></select></td>
+            </tr>
+          </tbody>
+        </table>
+        <button class="btn-report" style="margin-top:10px;" onclick="saveExitSurvey()">Submit Exit Survey</button>
+        <span id="exitSavedMsg" style="margin-left:12px; font-size:13px; color:#047857; font-weight:700;"></span>
+      </div>
+    </section>
+
+    <!-- TAB 7: CO-PO ATTAINMENT -->
+    <section id="tab-copo" class="section-view">
+      <div class="card">
+        <div class="card-title">CO4–PO Articulation &amp; Live Attainment Matrix</div>
+        <table>
+          <thead>
+            <tr><th>CO</th><th>PO1 (Pharmacy Knowledge)</th><th>PO3 (Design/Development)</th><th>PO4 (Modern Tool Usage)</th><th>PO6 (Pharmacist &amp; Society)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>CO4</strong></td><td>3 (High)</td><td>3 (High)</td><td>2 (Moderate)</td><td>2 (Moderate)</td></tr>
+          </tbody>
+        </table>
+        <div id="copoLiveSummary" class="def-box" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 8: LEDGER -->
+    <section id="tab-ledger" class="section-view">
+      <div class="card">
+        <div class="card-title">Question-by-Question Telemetry &amp; Self-Correction Ledger</div>
+        <table>
+          <thead>
+            <tr><th>Q#</th><th>Topic &amp; Bloom's Level</th><th>Attempt Sequence</th><th>Learning Trajectory Status</th></tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 9: REPORT -->
+    <section id="tab-report" class="section-view">
+      <div class="card">
+        <div class="card-title">
+          <span>Official Unit IV Student Competency &amp; Learning Progression Report</span>
+          <button class="btn-report no-print" onclick="window.print()">Print / Save Official PDF</button>
+        </div>
+        <div id="reportOutput"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const UNIT_QUESTIONS = [
+      {
+        id: "Q1",
+        topic: "Ointment Base Classification",
+        bt: "BT2 (Understand)",
+        text: "Which type of ointment base is anhydrous, greasy, water-insoluble, and strongly occlusive, such as white petrolatum?",
+        options: ["Oleaginous (hydrocarbon) base", "Water-removable cream base", "Water-soluble PEG base", "Aqueous mucilage"],
+        correctIndex: 0,
+        hint: "Concept Bridge: Oleaginous (hydrocarbon) bases are water-insoluble, greasy, and occlusive, helping retain moisture on the skin."
+      },
+      {
+        id: "Q2",
+        topic: "Water-Removable Bases",
+        bt: "BT2 (Understand)",
+        text: "How do water-removable ointment bases typically behave when washed with water?",
+        options: ["They are easily washed off with water and are less greasy than hydrocarbon bases", "They repel water completely and harden like stone", "They are intended only for intravenous infusion", "They require strong organic solvents to remove"],
+        correctIndex: 0,
+        hint: "Concept Bridge: Water-removable bases (O/W emulsion character) wash off readily with water and feel less greasy."
+      },
+      {
+        id: "Q3",
+        topic: "Skin Penetration Factors",
+        bt: "BT3 (Apply)",
+        text: "Which outer skin layer acts as the main rate-limiting barrier to percutaneous drug absorption?",
+        options: ["Stratum corneum", "Subcutaneous adipose tissue", "Capillary endothelium", "Sweat gland duct alone"],
+        correctIndex: 0,
+        hint: "Concept Bridge: The stratum corneum is the outermost keratinized/lipid-rich layer of the epidermis and the primary barrier to skin penetration."
+      },
+      {
+        id: "Q4",
+        topic: "Pastes vs. Ointments",
+        bt: "BT2 (Understand)",
+        text: "What is a distinguishing feature of a paste compared with a standard ointment?",
+        options: ["Pastes contain a high proportion of finely dispersed insoluble solids (powders)", "Pastes are always clear sterile eye drops", "Pastes contain no solid particles at all", "Pastes are administered by inhalation"],
+        correctIndex: 0,
+        hint: "Concept Bridge: Pastes contain high levels of finely divided insoluble solids (like zinc oxide), making them stiffer and protective/absorptive."
+      },
+      {
+        id: "Q5",
+        topic: "Gels Structure",
+        bt: "BT2 (Understand)",
+        text: "Structurally, a pharmaceutical gel consists of a liquid phase held within a:",
+        options: ["Three-dimensional polymeric or colloidal network", "Hard compressed sugar shell", "Pressurized aerosol propellant gas", "Dry crystalline tablet core"],
+        correctIndex: 0,
+        hint: "Concept Bridge: Gels are semisolid systems where a liquid is immobilized within a 3D network of gelling agent/polymer."
+      },
+      {
+        id: "Q6",
+        topic: "Suppository Bases — Cocoa Butter",
+        bt: "BT3 (Apply)",
+        text: "Why should cocoa butter (theobroma oil) be heated carefully and not overheated during suppository preparation?",
+        options: ["Overheating can cause unstable crystalline forms (polymorphism) and slow/irregular solidification", "Cocoa butter explodes above 40°C", "Heating turns cocoa butter into a metal", "Cocoa butter never melts at body temperature"],
+        correctIndex: 0,
+        hint: "Concept Bridge: Cocoa butter exhibits polymorphism; overheating destroys crystal nuclei and can lead to metastable forms or poor setting."
+      },
+      {
+        id: "Q7",
+        topic: "Suppository Release — PEG vs. Fatty Base",
+        bt: "BT4 (Analyze)",
+        text: "How do water-soluble polyethylene glycol (PEG) suppositories primarily release their medicament in body cavities compared with cocoa butter suppositories?",
+        options: ["By dissolving/dispersing in surrounding cavity fluids rather than relying on melting", "By evaporating as a dry gas", "By remaining completely undissolved forever", "By requiring external UV light"],
+        correctIndex: 0,
+        hint: "Concept Bridge: PEG bases dissolve in physiological fluids, whereas fatty bases like cocoa butter melt near body temperature."
+      },
+      {
+        id: "Q8",
+        topic: "Suppository Evaluation",
+        bt: "BT2 (Understand)",
+        text: "Which test is commonly used to evaluate a suppository's physical performance in body conditions?",
+        options: ["Melting/softening or dissolution/disintegration time test", "Tablet friability drum test for uncoated tablets", "Capsule disintegration in 0.1 M HCl only", "Metered-dose inhaler spray-pattern test"],
+        correctIndex: 0,
+        hint: "Concept Bridge: Suppositories are evaluated for weight uniformity, mechanical strength, drug assay, and softening/melting or dissolution behavior."
+      }
+    ];
+
+    let appState = JSON.parse(localStorage.getItem('agcop_unit4_state')) || {
+      student: { name: '', roll: '', batch: 'Batch A' },
+      attempts: {},
+      feedback: { reflection: '', rating: '5' },
+      exitSurvey: { c1: '5', c2: '5', c3: '5' }
+    };
+
+    function persist() {
+      localStorage.setItem('agcop_unit4_state', JSON.stringify(appState));
+      renderLedgerAndReport();
+    }
+
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) {
+        btnEl.classList.add('active');
+      } else {
+        const matchingBtn = document.querySelector(`.nav-btn[onclick*="'${tabId}'"]`);
+        if (matchingBtn) matchingBtn.classList.add('active');
+      }
+      renderLedgerAndReport();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+
+      UNIT_QUESTIONS.forEach((q) => {
+        const record = appState.attempts[q.id] || { history: [], solved: false, firstTryCorrect: false };
+        const card = document.createElement('div');
+        card.className = 'q-card';
+
+        let statusBadge = `<span class="status-pill st-pending">Not Attempted</span>`;
+        if (record.solved && record.firstTryCorrect) {
+          statusBadge = `<span class="status-pill st-first">Mastered on 1st Attempt</span>`;
+        } else if (record.solved && !record.firstTryCorrect) {
+          statusBadge = `<span class="status-pill st-corrected">Self-Corrected (Wrong &rarr; Right)</span>`;
+        } else if (record.history.length > 0 && !record.solved) {
+          statusBadge = `<span class="status-pill st-pending">Reviewing Concept Hint...</span>`;
+        }
+
+        let optionsHtml = q.options.map((opt, optIdx) => {
+          let cls = 'opt-btn';
+          const wasTried = record.history.includes(optIdx);
+          if (wasTried && optIdx === q.correctIndex) {
+            cls += record.firstTryCorrect ? ' selected-correct' : ' self-corrected';
+          } else if (wasTried && optIdx !== q.correctIndex) {
+            cls += ' selected-wrong';
+          }
+          const marker = wasTried ? (optIdx === q.correctIndex ? ' &#10003;' : ' &#10007; (Initial Attempt)') : '';
+          return `<button class="${cls}" onclick="handleAnswer('${q.id}', ${optIdx})">${String.fromCharCode(65 + optIdx)}. ${opt}${marker}</button>`;
+        }).join('');
+
+        const showHint = record.history.length > 0 && (!record.firstTryCorrect);
+
+        card.innerHTML = `
+          <div class="card-title">
+            <span>${q.id}. ${q.topic} <span class="bt-badge">${q.bt}</span></span>
+            ${statusBadge}
+          </div>
+          <p style="font-size:14.5px; font-weight:600; margin-bottom:10px;">${q.text}</p>
+          <div>${optionsHtml}</div>
+          <div class="scaffold-box" style="display:${showHint ? 'block' : 'none'};">
+            <strong>Guided Concept Bridge:</strong> ${q.hint}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function handleAnswer(qId, optIdx) {
+      const q = UNIT_QUESTIONS.find(item => item.id === qId);
+      if (!appState.attempts[qId]) {
+        appState.attempts[qId] = { history: [], solved: false, firstTryCorrect: false };
+      }
+      const rec = appState.attempts[qId];
+      if (rec.solved) return;
+
+      if (!rec.history.includes(optIdx)) {
+        rec.history.push(optIdx);
+      }
+      if (optIdx === q.correctIndex) {
+        rec.solved = true;
+        rec.firstTryCorrect = (rec.history.length === 1);
+      }
+      persist();
+      renderQuiz();
+    }
+
+    function saveStudentMeta() {
+      appState.student.name = document.getElementById('stuName').value;
+      appState.student.roll = document.getElementById('stuRoll').value;
+      appState.student.batch = document.getElementById('stuBatch').value;
+      persist();
+    }
+
+    function saveFeedback() {
+      appState.feedback.reflection = document.getElementById('fbReflection').value;
+      appState.feedback.rating = document.getElementById('fbRating').value;
+      persist();
+      document.getElementById('fbSavedMsg').textContent = "Saved to Official Report!";
+    }
+
+    function saveExitSurvey() {
+      appState.exitSurvey = {
+        c1: document.getElementById('exit1').value,
+        c2: document.getElementById('exit2').value,
+        c3: document.getElementById('exit3').value
+      };
+      persist();
+      document.getElementById('exitSavedMsg').textContent = "Exit Survey Recorded!";
+    }
+
+    function renderLedgerAndReport() {
+      const tbody = document.getElementById('ledgerBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      let firstTryCount = 0;
+      let selfCorrectedCount = 0;
+
+      UNIT_QUESTIONS.forEach(q => {
+        const rec = appState.attempts[q.id] || { history: [], solved: false, firstTryCorrect: false };
+        let pathText = "Not attempted yet";
+        let statusHtml = `<span class="status-pill st-pending">Pending</span>`;
+
+        if (rec.history.length > 0) {
+          pathText = rec.history.map(i => `Option ${String.fromCharCode(65 + i)}`).join(" &rarr; ");
+        }
+
+        if (rec.solved && rec.firstTryCorrect) {
+          firstTryCount++;
+          statusHtml = `<span class="status-pill st-first">Direct Mastery (1st Attempt)</span>`;
+        } else if (rec.solved && !rec.firstTryCorrect) {
+          selfCorrectedCount++;
+          statusHtml = `<span class="status-pill st-corrected">Growth Trajectory: Self-Corrected</span>`;
+        }
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${q.id}</strong></td>
+            <td>${q.topic} (${q.bt})</td>
+            <td>${pathText}</td>
+            <td>${statusHtml}</td>
+          </tr>
+        `;
+      });
+
+      const totalQ = UNIT_QUESTIONS.length;
+      const totalSolved = firstTryCount + selfCorrectedCount;
+      const directScorePct = Math.round((totalSolved / totalQ) * 100);
+      const exitAvg = ((Number(appState.exitSurvey.c1) + Number(appState.exitSurvey.c2) + Number(appState.exitSurvey.c3)) / 3).toFixed(2);
+      const indirectPct = Math.round((exitAvg / 5) * 100);
+      const finalCoAttainment = Math.round(0.8 * directScorePct + 0.2 * indirectPct);
+
+      document.getElementById('copoLiveSummary').innerHTML = `
+        <span class="def-label">Live CO4 Attainment Computation (80% Direct + 20% Indirect)</span>
+        Direct Mastery Score: <strong>${directScorePct}%</strong> (${totalSolved}/${totalQ} competencies mastered, including <strong>${selfCorrectedCount}</strong> self-corrected growth items) |
+        Indirect Exit Survey Score: <strong>${indirectPct}%</strong> (${exitAvg}/5.0) |
+        <strong>Net CO4 Attainment: ${finalCoAttainment}%</strong>
+      `;
+
+      document.getElementById('reportOutput').innerHTML = `
+        <div style="border:1px solid #cbd5e1; border-radius:10px; padding:18px; background:#f8fafc; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div>
+              <p><strong>Student Name:</strong> ${appState.student.name || 'Not Entered'}</p>
+              <p><strong>Roll No / PRN:</strong> ${appState.student.roll || 'Not Entered'} | <strong>Batch:</strong> ${appState.student.batch}</p>
+            </div>
+            <div>
+              <p><strong>Subject:</strong> B.Pharm Pharmaceutics-I (Unit IV)</p>
+              <p><strong>Academic Year:</strong> ${document.getElementById('acadYear').value} | <strong>Mentor:</strong> Dr. K. M. Karande</p>
+            </div>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Performance Metric</th><th>Count / Score</th><th>Pedagogical Interpretation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>First-Attempt Direct Mastery</td><td><strong>${firstTryCount} / ${totalQ}</strong></td><td>Immediate mastery of semisolid &amp; suppository concepts.</td></tr>
+            <tr style="background:#fffbeb;"><td><strong>Self-Corrected Progression (Wrong &rarr; Right)</strong></td><td><strong>${selfCorrectedCount} / ${totalQ}</strong></td><td>Successfully used guided concept hint to correct initial attempt.</td></tr>
+            <tr><td>Net CO4 Direct Competency Mastery</td><td><strong>${directScorePct}%</strong></td><td>Combined mastery after formative scaffolding.</td></tr>
+            <tr><td>CO4 Indirect Attainment (Exit Survey)</td><td><strong>${indirectPct}% (${exitAvg}/5)</strong></td><td>Student self-confidence rating across CO4 descriptors.</td></tr>
+            <tr style="background:#eff6ff;"><td><strong>Overall CO4 Attainment Index (80:20)</strong></td><td><strong>${finalCoAttainment}%</strong></td><td><strong>${finalCoAttainment >= 70 ? 'Target Attained (Level 3)' : 'In Progress — Continue Guided Review'}</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="def-box" style="margin-top:14px;">
+          <span class="def-label">Student NEP 2020 Experiential Reflection</span>
+          <p>${appState.feedback.reflection || 'No reflection submitted yet.'}</p>
+        </div>
+      `;
+    }
+
+    window.onload = function() {
+      document.getElementById('stuName').value = appState.student.name || '';
+      document.getElementById('stuRoll').value = appState.student.roll || '';
+      document.getElementById('stuBatch').value = appState.student.batch || 'Batch A';
+      document.getElementById('fbReflection').value = appState.feedback.reflection || '';
+      document.getElementById('fbRating').value = appState.feedback.rating || '5';
+      document.getElementById('exit1').value = appState.exitSurvey.c1 || '5';
+      document.getElementById('exit2').value = appState.exitSurvey.c2 || '5';
+      document.getElementById('exit3').value = appState.exitSurvey.c3 || '5';
+      renderQuiz();
+      renderLedgerAndReport();
+    };
+  </script>
+</body>
+</html>

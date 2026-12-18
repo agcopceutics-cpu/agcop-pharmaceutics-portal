@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit V: Pharmaceutical Powders &amp; Liquid Dosage Forms | AGCOP Satara</title>
+  <style>
+    :root {
+      --crimson: #991b1b;
+      --crimson-dark: #7f1d1d;
+      --crimson-soft: #fef2f2;
+      --navy: #1e3a8a;
+      --royal: #1d4ed8;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg-page: #f8fafc;
+      --emerald-bg: #dcfce7;
+      --emerald-text: #166534;
+      --amber-bg: #fef3c7;
+      --amber-text: #92400e;
+      --rose-bg: #fee2e2;
+      --rose-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg-page); color: var(--slate-900); line-height: 1.65; }
+
+    .inst-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--slate-200);
+      padding: 16px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 16px; }
+    .logo-box {
+      width: 68px; height: 68px; border-radius: 10px;
+      border: 1px solid var(--slate-200); display: flex;
+      align-items: center; justify-content: center; background: #fff; overflow: hidden;
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+    .trust-name { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--crimson); text-transform: uppercase; }
+    .college-name { font-size: 22px; font-weight: 800; color: var(--slate-900); line-height: 1.2; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .pill { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+    .pill-blue { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .pill-rose { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+    .pill-green { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+
+    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .portal-bar { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .portal-tag { background: var(--slate-900); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.05em; }
+    .btn-report {
+      background: var(--royal); color: #fff; border: none; padding: 8px 14px;
+      border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .btn-report:hover { background: var(--navy); }
+
+    .nav-wrapper { background: #fff; border-bottom: 1px solid var(--slate-200); padding: 12px 24px; }
+    .nav-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 8px; }
+    .nav-row:last-child { margin-bottom: 0; }
+    .nav-btn {
+      background: #fff; border: 1px solid var(--slate-200); color: var(--slate-700);
+      padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--slate-100); }
+    .nav-btn.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+    .nav-btn.sub-tab.active { background: var(--slate-900); color: #fff; border-color: var(--slate-900); }
+
+    .container { max-width: 1240px; margin: 24px auto; padding: 0 20px; }
+    .section-view { display: none; }
+    .section-view.active { display: block; }
+
+    .hero-banner {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 12px;
+      padding: 20px 24px; margin-bottom: 20px;
+    }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; color: var(--crimson); text-transform: uppercase; letter-spacing: 0.06em; }
+    .hero-title { font-size: 22px; font-weight: 800; color: var(--slate-900); margin: 4px 0; }
+    .hero-sub { font-size: 14px; color: var(--slate-600); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px; }
+    .card {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 12px;
+      padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); margin-bottom: 18px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; color: var(--slate-900); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .lecture-block { border-left: 4px solid var(--crimson); padding-left: 16px; margin-bottom: 24px; }
+    .sub-heading { font-size: 15px; font-weight: 700; color: var(--navy); margin: 14px 0 8px 0; }
+    .def-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid var(--royal);
+      padding: 12px 16px; border-radius: 8px; margin: 10px 0; font-size: 14px;
+    }
+    .def-label { font-weight: 800; color: var(--navy); text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em; display: block; margin-bottom: 3px; }
+    .bt-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: #e0e7ff; color: #3730a3; white-space: nowrap; }
+    ul.clean-list, ol.clean-list { margin: 8px 0 12px 22px; font-size: 14px; }
+    ul.clean-list li, ol.clean-list li { margin-bottom: 6px; }
+
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+    th, td { border: 1px solid var(--slate-200); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--slate-100); font-weight: 700; color: var(--slate-900); }
+
+    .diagram-box {
+      background: #ffffff; border: 1px dashed #94a3b8; border-radius: 10px;
+      padding: 16px; margin: 14px 0; text-align: center; overflow-x: auto;
+    }
+
+    .student-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; background: #fff; padding: 16px; border-radius: 12px;
+      border: 1px solid var(--slate-200); margin-bottom: 18px;
+    }
+    .input-group label { display: block; font-size: 12px; font-weight: 700; color: var(--slate-700); margin-bottom: 4px; }
+    .input-group input, .input-group select, textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;
+    }
+    .q-card { border: 1px solid var(--slate-200); border-radius: 10px; padding: 16px; margin-bottom: 14px; background: #fff; }
+    .opt-btn {
+      display: block; width: 100%; text-align: left; padding: 10px 14px; margin: 6px 0;
+      border: 1px solid var(--slate-200); border-radius: 8px; background: #fff;
+      cursor: pointer; font-size: 14px; transition: 0.15s;
+    }
+    .opt-btn:hover { background: var(--slate-100); }
+    .opt-btn.selected-correct { background: var(--emerald-bg); border-color: #22c55e; color: var(--emerald-text); font-weight: 700; }
+    .opt-btn.selected-wrong { background: var(--rose-bg); border-color: #ef4444; color: var(--rose-text); }
+    .opt-btn.self-corrected { background: var(--amber-bg); border-color: #f59e0b; color: var(--amber-text); font-weight: 700; }
+
+    .scaffold-box {
+      display: none; margin-top: 10px; padding: 12px; border-radius: 8px;
+      background: #eff6ff; border: 1px solid #93c5fd; font-size: 13.5px; color: #1e3a8a;
+    }
+    .status-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .st-first { background: var(--emerald-bg); color: var(--emerald-text); }
+    .st-corrected { background: var(--amber-bg); color: var(--amber-text); }
+    .st-pending { background: var(--rose-bg); color: var(--rose-text); }
+
+    @media print {
+      .nav-wrapper, .btn-report, .no-print { display: none !important; }
+      .section-view { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="inst-header">
+    <div class="brand-left">
+      <div class="logo-box">
+        <img src="sawkar-logo.png" alt="Institute Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <svg style="display:none; width:56px; height:56px;" viewBox="0 0 100 100">
+          <path d="M15 10 H85 V52 C85 75 50 92 50 92 C50 92 15 75 15 52 Z" fill="#b91c1b" stroke="#1e293b" stroke-width="3"/>
+          <rect x="20" y="28" width="60" height="22" fill="#ffffff"/>
+          <text x="50" y="42" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#0f172a">SAWKAR</text>
+          <text x="50" y="70" font-size="8" font-weight="bold" text-anchor="middle" fill="#ffffff">AGCOP</text>
+        </svg>
+      </div>
+      <div>
+        <div class="trust-name">SAMARTH EDUCATION TRUST'S</div>
+        <div class="college-name">Arvind Gavali College of Pharmacy, Satara</div>
+        <div class="badge-row">
+          <span class="pill pill-blue">Department of Pharmaceutics</span>
+          <span class="pill pill-rose">First-Year B.Pharm (PCI &amp; NEP 2020 Aligned)</span>
+          <span class="pill pill-green">Mentor: Dr. K. M. Karande</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="portal-bar">
+        <span class="portal-tag">STUDENT LEARNING PORTAL</span>
+        <span>Academic Year:</span>
+        <select id="acadYear" style="padding:4px 8px; border-radius:6px; border:1px solid #cbd5e1;">
+          <option value="2026-27" selected>2026-27</option>
+          <option value="2027-28">2027-28</option>
+        </select>
+      </div>
+      <button class="btn-report" onclick="switchTab('tab-report')">
+        Official CO-PO &amp; Progress Report
+      </button>
+    </div>
+  </header>
+
+  <nav class="nav-wrapper">
+    <div class="nav-row">
+      <button class="nav-btn active" onclick="switchTab('tab-syllabus', this)">Syllabus &amp; COs</button>
+      <button class="nav-btn" onclick="switchTab('tab-study', this)">Lecture-Wise Study &amp; Definitions</button>
+      <button class="nav-btn" onclick="switchTab('tab-visuals', this)">Concept Maps &amp; Visuals</button>
+      <button class="nav-btn" onclick="switchTab('tab-assess', this)">Adaptive Assessment</button>
+      <button class="nav-btn" onclick="switchTab('tab-feedback', this)">Feedback &amp; NEP Log</button>
+      <button class="nav-btn" onclick="switchTab('tab-exit', this)">Course Exit Survey</button>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn sub-tab" onclick="switchTab('tab-copo', this)">CO-PO Attainment</button>
+      <button class="nav-btn sub-tab" onclick="switchTab('tab-ledger', this)">Wrong-to-Right Audit Ledger</button>
+      <button class="nav-btn sub-tab" onclick="switchTab('tab-report', this)">Cumulative Student Report</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- TAB 1: SYLLABUS & LESSON PLAN IMPLEMENTATION -->
+    <section id="tab-syllabus" class="section-view active">
+      <div class="hero-banner">
+        <div class="hero-eyebrow">B.PHARM &bull; PHARMACEUTICS-I (THEORY) &bull; UNIT V (15 LECTURE HOURS)</div>
+        <div class="hero-title">Pharmaceutical Powders &amp; Liquid Dosage Forms (Monophasic &amp; Biphasic)</div>
+        <div class="hero-sub">Aligned with NEP 2020 Competency-Based Learning &amp; Core Dispensing Formulation Science.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Course Objectives &amp; CO5 Alignment</div>
+          <p style="font-size:14px; margin-bottom:10px;"><strong>Objective:</strong> Develop thorough competence in pharmaceutical powders and liquid dosage forms—covering monophasic liquids (internal and external) and biphasic dispersions (suspensions and emulsions), including formulation, stability, and patient counseling.</p>
+          <div class="def-box">
+            <span class="def-label">Target Course Outcome (CO5)</span>
+            Upon completing Unit V, students will be able to <strong>classify, formulate, stabilize, and counsel patients on pharmaceutical powders, monophasic liquids, suspensions, and emulsions</strong> (BT2–BT4).
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Unit V Lesson Plan Implementation (Lectures 31–45)</div>
+          <table>
+            <thead>
+              <tr><th>Lect.</th><th>Syllabus Topic</th><th>Bloom's</th><th>Classroom / NEP 2020 Implementation</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>L31–L34</td><td>Powders: Classification, Bulk/Divided Powders, Effervescent &amp; Dusting Powders, Advantages &amp; Disadvantages</td><td>BT2–BT3</td><td>Compare fine vs. coarse powders, moisture protection in effervescent powders, and safe dusting powder use.</td></tr>
+              <tr><td>L35–L39</td><td>Monophasic Liquids: Syrups, Elixirs, Linctuses, Solutions; Gargles, Mouthwashes, Throat Paints, Drops, Enemas &amp; Douches</td><td>BT2–BT3</td><td>Contrast high-sugar syrups with hydroalcoholic elixirs and map specialized external/cavity liquid preparations.</td></tr>
+              <tr><td>L40–L42</td><td>Biphasic Liquids — Suspensions: Flocculated vs. Deflocculated, Sedimentation, Caking &amp; Suspending Agents</td><td>BT2–BT4</td><td>Analyze settling behavior and redispersibility to prevent hard cake formation in oral/topical suspensions.</td></tr>
+              <tr><td>L43–L45</td><td>Biphasic Liquids — Emulsions: O/W vs. W/O, Emulsifying Agents, Identification Tests &amp; Instability (Creaming, Cracking, Phase Inversion)</td><td>BT2–BT4</td><td>Use dye, dilution, and conductivity tests to identify emulsion type and diagnose stability breakdowns.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LECTURE-WISE STUDY NOTES -->
+    <section id="tab-study" class="section-view">
+      <div class="hero-banner">
+        <div class="hero-eyebrow">STRUCTURED STUDY MODULE &bull; DEFINITIONS &amp; TABLES</div>
+        <div class="hero-title">Unit V Complete Powders &amp; Liquid Dosage Forms Repository</div>
+        <div class="hero-sub">Written in clear, simple English with formal definitions, structured tables, and stability concepts.</div>
+      </div>
+
+      <div class="card lecture-block">
+        <div class="card-title">
+          <span>1. Pharmaceutical Powders (Lectures 31–34)</span>
+          <span class="bt-badge">BT2–BT3 &bull; CO5</span>
+        </div>
+
+        <div class="def-box">
+          <span class="def-label">Formal Definition — Pharmaceutical Powder</span>
+          A <strong>Pharmaceutical Powder</strong> is a dry, intimate mixture of one or more finely divided medicinal substances and/or excipients intended for internal or external use, either as bulk powders, individually divided doses, or specialized preparations (such as effervescent or dusting powders).
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>Powder Type</th><th>Key Characteristics &amp; Use</th><th>Practical Handling / Precaution</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Bulk Powders (Internal &amp; External)</strong></td><td>Multi-dose powders measured by spoon or applied to skin/cavities (e.g., antacid/laxative powders or dusting powders).</td><td>Not ideal for potent drugs with narrow therapeutic windows because household spoon measurement varies.</td></tr>
+            <tr><td><strong>Divided Powders (Chartulae)</strong></td><td>Single unit doses wrapped individually (e.g., in paper folds, sachets, or capsules) for accurate dosing.</td><td>Protects individual doses from moisture and improves dose accuracy compared with bulk spoons.</td></tr>
+            <tr><td><strong>Effervescent Powders</strong></td><td>Contain a weak acid (e.g., citric/tartaric acid) and a carbonate/bicarbonate that release CO<sub>2</sub> gas in water, masking taste and aiding dispersion.</td><td>Very moisture-sensitive—store tightly sealed and keep away from humidity so premature reaction does not occur.</td></tr>
+            <tr><td><strong>Dusting &amp; Insufflation Powders</strong></td><td>Fine powders for intact skin (dusting) or body cavities/wounds (insufflation; sterile if for open wounds/broken skin).</td><td>Avoid applying talcum/dusting powders on oozing/raw wounds or near eyes/inhalation risk in infants.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card lecture-block">
+        <div class="card-title">
+          <span>2. Monophasic Liquid Dosage Forms — Internal &amp; External (Lectures 35–39)</span>
+          <span class="bt-badge">BT2–BT3 &bull; CO5</span>
+        </div>
+
+        <div class="def-box">
+          <span class="def-label">Formal Definition — Monophasic Liquid Dosage Form</span>
+          A <strong>Monophasic Liquid Dosage Form</strong> is a clear, single-phase liquid preparation in which one or more soluble ingredients are uniformly dissolved in a suitable solvent or vehicle (such as purified water, syrup, alcohol, or glycerin).
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>Preparation</th><th>Category / Route</th><th>Key Composition &amp; Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Syrups</strong></td><td>Internal (Oral)</td><td>Concentrated or sweet aqueous sucrose/sugar or polyol solutions (often ~66.7% w/w sucrose in simple syrup); masks bitter taste and inhibits microbial growth naturally at high sugar concentration.</td></tr>
+            <tr><td><strong>Elixirs</strong></td><td>Internal (Oral)</td><td>Clear, sweetened hydroalcoholic liquids containing alcohol and water (plus flavoring/sweetening agents); dissolves alcohol-soluble drugs and provides pleasant palatability.</td></tr>
+            <tr><td><strong>Linctuses</strong></td><td>Internal (Oral)</td><td>Viscous, sweet liquid preparations usually taken in small sips/doses to soothe the throat and relieve cough; typically not diluted with large volumes of water so soothing contact remains.</td></tr>
+            <tr><td><strong>Oral / Topical Solutions</strong></td><td>Internal or External</td><td>Clear liquid solutions where solutes are molecularly dispersed in a suitable solvent for oral dosing or local application.</td></tr>
+            <tr><td><strong>Gargles &amp; Mouthwashes</strong></td><td>External / Oropharyngeal</td><td>Aqueous solutions used for throat/mouth rinsing (gargles are often diluted with warm water before use; mouthwashes refresh/cleanse oral cavity—do not swallow).</td></tr>
+            <tr><td><strong>Throat Paints</strong></td><td>External (Throat)</td><td>Viscous liquids (often containing glycerin) applied with a brush/swab to the throat; keep viscosity so it clings to mucosa and warn not to swallow large amounts.</td></tr>
+            <tr><td><strong>Ear, Eye &amp; Nasal Drops</strong></td><td>External / Local Mucosal</td><td>Liquid drops for ear, eye, or nose; ophthalmic drops must be <strong>sterile</strong>, isotonic/well-tolerated, and free of particulate matter.</td></tr>
+            <tr><td><strong>Enemas &amp; Douches</strong></td><td>Rectal / Vaginal Cavity</td><td>Enemas are introduced into the rectum (for evacuation, local effect, or systemic/diagnostic purpose); douches are aqueous solutions used to wash/irrigate a body cavity (commonly vagina).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card lecture-block">
+        <div class="card-title">
+          <span>3. Biphasic Liquid Dosage Forms — Suspensions &amp; Emulsions (Lectures 40–45)</span>
+          <span class="bt-badge">BT2–BT4 &bull; CO5</span>
+        </div>
+
+        <div class="def-box">
+          <span class="def-label">Formal Definitions — Suspension &amp; Emulsion</span>
+          <strong>Suspension:</strong> A biphasic liquid dosage form consisting of finely divided insoluble solid particles (dispersed phase) distributed throughout a liquid vehicle (continuous/dispersion medium) in which the drug has minimal solubility.<br/>
+          <strong>Emulsion:</strong> A biphasic liquid system of two immiscible liquids—one dispersed as fine droplets (internal/dispersed phase) throughout the other (external/continuous phase), stabilized by an emulsifying agent.
+        </div>
+
+        <h4 class="sub-heading">3.1 Suspensions: Flocculated vs. Deflocculated &amp; Caking</h4>
+        <table>
+          <thead>
+            <tr><th>Property</th><th>Flocculated Suspension</th><th>Deflocculated Suspension</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Particle State</strong></td><td>Particles form loose, open clusters ("flocs")</td><td>Particles exist as separate, individual units</td></tr>
+            <tr><td><strong>Sedimentation Rate</strong></td><td>Settles faster because flocs are larger</td><td>Settles slowly because individual particles are small</td></tr>
+            <tr><td><strong>Sediment &amp; Redispersion</strong></td><td>Forms a loose, porous sediment that <strong>redisperses easily</strong> with gentle shaking; clear supernatant</td><td>Forms a tightly packed, hard sediment (<strong>caking</strong>) over time that is difficult to redisperse</td></tr>
+          </tbody>
+        </table>
+
+        <h4 class="sub-heading">3.2 Emulsions: Types, Identification &amp; Instability</h4>
+        <table>
+          <thead>
+            <tr><th>Aspect</th><th>Key Points in Simple Words</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>O/W vs. W/O Emulsions</strong></td><td><strong>Oil-in-Water (O/W):</strong> Oil droplets in water continuous phase (good for oral/non-greasy topical use). <strong>Water-in-Oil (W/O):</strong> Water droplets in oil continuous phase (emollient/occlusive, e.g., cold creams).</td></tr>
+            <tr><td><strong>Emulsion Identification Tests</strong></td><td><strong>Dilution test:</strong> Miscible with continuous phase (O/W dilutes with water; W/O with oil). <strong>Dye test:</strong> Water-soluble dye colors continuous phase in O/W. <strong>Conductivity test:</strong> O/W conducts electric current better due to aqueous continuous phase.</td></tr>
+            <tr><td><strong>Physical Instability</strong></td><td><strong>Creaming:</strong> Reversible concentration of droplets at top/bottom (redisperses on shaking). <strong>Cracking (Coalescence):</strong> Irreversible merging of droplets and separation of oil/water layers (cannot be redispersed by simple shaking). <strong>Phase Inversion:</strong> Change from O/W to W/O or vice versa.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: STATIC SVG VISUALS -->
+    <section id="tab-visuals" class="section-view">
+      <div class="hero-banner">
+        <div class="hero-eyebrow">STATIC VISUAL COGNITION &bull; DISPERSIONS &amp; STABILITY</div>
+        <div class="hero-title">Unit V Static Diagrams &amp; Comparison Charts</div>
+        <div class="hero-sub">Static diagrams comparing flocculated vs. deflocculated suspensions and emulsion instability.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Static Diagram 1: Flocculated vs. Deflocculated Suspensions</div>
+        <div class="diagram-box">
+          <svg width="780" height="205" viewBox="0 0 780 205">
+            <!-- Flocculated -->
+            <rect x="35" y="15" width="330" height="175" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="200" y="38" fill="#1e3a8a" font-size="12.5" font-weight="bold" text-anchor="middle">FLOCCULATED SUSPENSION</text>
+            <rect x="85" y="54" width="230" height="92" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+            <circle cx="150" cy="80" r="6" fill="#1d4ed8"/><circle cx="158" cy="84" r="6" fill="#1d4ed8"/><circle cx="154" cy="74" r="6" fill="#1d4ed8"/>
+            <circle cx="245" cy="86" r="6" fill="#1d4ed8"/><circle cx="253" cy="81" r="6" fill="#1d4ed8"/>
+            <rect x="87" y="124" width="226" height="20" rx="4" fill="#dbeafe"/>
+            <text x="200" y="138" fill="#1e3a8a" font-size="10" font-weight="bold" text-anchor="middle">Loose Fluffy Sediment (Easy Redispersion)</text>
+            <text x="200" y="172" fill="#0f172a" font-size="11" text-anchor="middle">Fast settling &bull; No hard cake &bull; Gentle shake works</text>
+
+            <!-- Deflocculated -->
+            <rect x="415" y="15" width="330" height="175" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+            <text x="580" y="38" fill="#9a3412" font-size="12.5" font-weight="bold" text-anchor="middle">DEFLOCCULATED SUSPENSION</text>
+            <rect x="465" y="54" width="230" height="92" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+            <circle cx="510" cy="75" r="4.5" fill="#c2410c"/><circle cx="560" cy="95" r="4.5" fill="#c2410c"/><circle cx="620" cy="72" r="4.5" fill="#c2410c"/><circle cx="655" cy="100" r="4.5" fill="#c2410c"/>
+            <rect x="467" y="132" width="226" height="12" rx="3" fill="#fed7aa"/>
+            <text x="580" y="141" fill="#9a3412" font-size="8.5" font-weight="bold" text-anchor="middle">Tightly Packed Cake</text>
+            <text x="580" y="172" fill="#0f172a" font-size="11" text-anchor="middle">Slow settling &bull; Risk of hard caking over time</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Static Diagram 2: Emulsion Types &amp; Stability States</div>
+        <div class="diagram-box">
+          <svg width="780" height="145" viewBox="0 0 780 145">
+            <rect x="20" y="20" width="235" height="105" rx="8" fill="#ecfdf5" stroke="#059669"/>
+            <text x="137" y="44" fill="#065f46" font-size="12" font-weight="bold" text-anchor="middle">O/W vs. W/O Emulsions</text>
+            <text x="137" y="66" fill="#0f172a" font-size="10.5" text-anchor="middle">O/W: Oil in continuous water</text>
+            <text x="137" y="84" fill="#0f172a" font-size="10.5" text-anchor="middle">W/O: Water in continuous oil</text>
+            <text x="137" y="104" fill="#047857" font-size="10" font-weight="bold" text-anchor="middle">Check: Dilution / Dye / Conductivity</text>
+
+            <rect x="272" y="20" width="235" height="105" rx="8" fill="#fffbeb" stroke="#d97706"/>
+            <text x="389" y="44" fill="#92400e" font-size="12" font-weight="bold" text-anchor="middle">Creaming (Reversible)</text>
+            <text x="389" y="66" fill="#0f172a" font-size="10.5" text-anchor="middle">Globules concentrate at top</text>
+            <text x="389" y="84" fill="#0f172a" font-size="10.5" text-anchor="middle">or bottom without coalescing</text>
+            <text x="389" y="104" fill="#92400e" font-size="10" font-weight="bold" text-anchor="middle">Can redisperse by shaking</text>
+
+            <rect x="524" y="20" width="235" height="105" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+            <text x="641" y="44" fill="#991b1b" font-size="12" font-weight="bold" text-anchor="middle">Cracking / Coalescence</text>
+            <text x="641" y="66" fill="#0f172a" font-size="10.5" text-anchor="middle">Emulsifying film breaks &amp;</text>
+            <text x="641" y="84" fill="#0f172a" font-size="10.5" text-anchor="middle">droplets merge into separate layer</text>
+            <text x="641" y="104" fill="#991b1b" font-size="10" font-weight="bold" text-anchor="middle">Irreversible by simple shaking</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ADAPTIVE ASSESSMENT -->
+    <section id="tab-assess" class="section-view">
+      <div class="hero-banner">
+        <div class="hero-eyebrow">FORMATIVE &amp; SUMMATIVE EVALUATION &bull; ADAPTIVE SCAFFOLDING</div>
+        <div class="hero-title">Unit V Competency Assessment &amp; Progress Tracker</div>
+        <div class="hero-sub">Complete the questions below. If a question is missed, review the guided hint and re-attempt.</div>
+      </div>
+
+      <div class="student-bar">
+        <div class="input-group">
+          <label>Student Full Name</label>
+          <input type="text" id="stuName" placeholder="e.g., Sneha Jadhav" oninput="saveStudentMeta()"/>
+        </div>
+        <div class="input-group">
+          <label>Roll Number / PRN</label>
+          <input type="text" id="stuRoll" placeholder="e.g., BPH-2026-014" oninput="saveStudentMeta()"/>
+        </div>
+        <div class="input-group">
+          <label>Division / Batch</label>
+          <select id="stuBatch" onchange="saveStudentMeta()">
+            <option value="Batch A">First Year B.Pharm - Batch A</option>
+            <option value="Batch B">First Year B.Pharm - Batch B</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="quizContainer"></div>
+    </section>
+
+    <!-- TAB 5: FEEDBACK & NEP LOG -->
+    <section id="tab-feedback" class="section-view">
+      <div class="card">
+        <div class="card-title">NEP 2020 Experiential Reflection &amp; Student Feedback Log</div>
+        <div class="input-group" style="margin-bottom:12px;">
+          <label>1. Why must a patient shake a suspension bottle well before pouring a dose, and why is 'cracking' in an emulsion more serious than 'creaming'?</label>
+          <textarea id="fbReflection" rows="3" placeholder="Write your reflection here..."></textarea>
+        </div>
+        <div class="input-group" style="margin-bottom:12px;">
+          <label>2. Clarity of Unit V Notes &amp; Static Diagrams (1–5)</label>
+          <select id="fbRating">
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Very Good</option>
+            <option value="3">3 - Good</option>
+            <option value="2">2 - Fair</option>
+            <option value="1">1 - Needs Improvement</option>
+          </select>
+        </div>
+        <button class="btn-report" onclick="saveFeedback()">Save Reflection to Student Report</button>
+        <span id="fbSavedMsg" style="margin-left:12px; font-size:13px; color:#047857; font-weight:700;"></span>
+      </div>
+    </section>
+
+    <!-- TAB 6: COURSE EXIT SURVEY -->
+    <section id="tab-exit" class="section-view">
+      <div class="card">
+        <div class="card-title">Unit V Course Outcome (CO5) Exit Survey</div>
+        <table>
+          <thead>
+            <tr><th>Competency Statement (Aligned to CO5)</th><th>Self-Rating (1–5)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>I can differentiate bulk, divided, effervescent, and dusting/insufflation powders and explain their storage/use needs.</td>
+              <td><select id="exit1"><option value="5">5 - Strongly Agree</option><option value="4">4 - Agree</option><option value="3">3 - Neutral</option><option value="2">2 - Disagree</option></select></td>
+            </tr>
+            <tr>
+              <td>I can distinguish monophasic liquids such as syrups, elixirs, linctuses, gargles, drops, enemas, and douches.</td>
+              <td><select id="exit2"><option value="5">5 - Strongly Agree</option><option value="4">4 - Agree</option><option value="3">3 - Neutral</option><option value="2">2 - Disagree</option></select></td>
+            </tr>
+            <tr>
+              <td>I can explain flocculated vs. deflocculated suspensions and O/W vs. W/O emulsions including identification and instability.</td>
+              <td><select id="exit3"><option value="5">5 - Strongly Agree</option><option value="4">4 - Agree</option><option value="3">3 - Neutral</option><option value="2">2 - Disagree</option></select></td>
+            </tr>
+          </tbody>
+        </table>
+        <button class="btn-report" style="margin-top:10px;" onclick="saveExitSurvey()">Submit Exit Survey</button>
+        <span id="exitSavedMsg" style="margin-left:12px; font-size:13px; color:#047857; font-weight:700;"></span>
+      </div>
+    </section>
+
+    <!-- TAB 7: CO-PO ATTAINMENT -->
+    <section id="tab-copo" class="section-view">
+      <div class="card">
+        <div class="card-title">CO5–PO Articulation &amp; Live Attainment Matrix</div>
+        <table>
+          <thead>
+            <tr><th>CO</th><th>PO1 (Pharmacy Knowledge)</th><th>PO2 (Problem Analysis)</th><th>PO3 (Design/Development)</th><th>PO6 (Pharmacist &amp; Society)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>CO5</strong></td><td>3 (High)</td><td>3 (High)</td><td>3 (High)</td><td>3 (High)</td></tr>
+          </tbody>
+        </table>
+        <div id="copoLiveSummary" class="def-box" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 8: LEDGER -->
+    <section id="tab-ledger" class="section-view">
+      <div class="card">
+        <div class="card-title">Question-by-Question Telemetry &amp; Self-Correction Ledger</div>
+        <table>
+          <thead>
+            <tr><th>Q#</th><th>Topic &amp; Bloom's Level</th><th>Attempt Sequence</th><th>Learning Trajectory Status</th></tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 9: REPORT -->
+    <section id="tab-report" class="section-view">
+      <div class="card">
+        <div class="card-title">
+          <span>Official Unit V Student Competency &amp; Learning Progression Report</span>
+          <button class="btn-report no-print" onclick="window.print()">Print / Save Official PDF</button>
+        </div>
+        <div id="reportOutput"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const UNIT_QUESTIONS = [
+      {
+        id: "Q1",
+        topic: "Effervescent Powders",
+        bt: "BT2 (Understand)",
+        text: "Why must effervescent powders be protected carefully from moisture during storage?",
+        options: ["Moisture can trigger premature reaction between the acid and carbonate/bicarbonate", "Moisture makes the powder turn into a solid metal", "Moisture is required to keep dry powders sterile", "Moisture stops drugs from dissolving in water"],
+        correctIndex: 0,
+        hint: "Concept Bridge: Acid + carbonate/bicarbonate generates CO2 in the presence of moisture, so protecting from humidity prevents premature effervescence."
+      },
+      {
+        id: "Q2",
+        topic: "Syrups vs. Elixirs",
+        bt: "BT2 (Understand)",
+        text: "How do elixirs differ characteristically from simple syrups?",
+        options: ["Elixirs are clear, sweetened hydroalcoholic liquids, whereas simple syrups are concentrated aqueous sugar solutions", "Elixirs are always solid compressed tablets", "Syrups are injected intravenously", "Elixirs contain no liquid vehicle"],
+        correctIndex: 0,
+        hint: "Concept Bridge: Elixirs use a hydroalcoholic (alcohol + water) vehicle to keep alcohol-soluble ingredients in solution, whereas syrups rely on high sugar/polyol concentration."
+      },
+      {
+        id: "Q3",
+        topic: "Linctuses",
+        bt: "BT3 (Apply)",
+        text: "Why are linctuses typically taken in small doses and usually not diluted heavily with large amounts of water?",
+        options: ["Because they are viscous preparations meant to soothe the throat/cough locally rather than be washed down immediately", "Because water turns linctuses into explosive gas", "Because they are meant for ear instillation", "Because they contain no active ingredient"],
+        correctIndex: 0,
+        hint: "Concept Bridge: Linctuses are viscous soothing liquids (often for cough/throat relief) whose local coating effect is reduced if heavily diluted."
+      },
+      {
+        id: "Q4",
+        topic: "Flocculated Suspensions",
+        bt: "BT2 (Understand)",
+        text: "What is a major advantage of a flocculated suspension over a deflocculated suspension?",
+        options: ["It forms a loose sediment that redisperses easily without hard caking", "It never requires shaking before use", "It has zero dispersed solid particles", "It is always a clear solution"],
+        correctIndex: 0,
+        hint: "Concept Bridge: Flocculated particles form loose flocs that settle into a porous bed and redisperse easily when shaken."
+      },
+      {
+        id: "Q5",
+        topic: "Emulsion Identification",
+        bt: "BT3 (Apply)",
+        text: "In the dilution test for identifying an emulsion's continuous phase, an oil-in-water (O/W) emulsion can be diluted readily with:",
+        options: ["Water", "Fixed oil only", "Dry sand", "Paraffin wax blocks"],
+        correctIndex: 0,
+        hint: "Concept Bridge: An emulsion mixes/dilutes readily with the liquid that forms its continuous (external) phase—water for O/W emulsions."
+      },
+      {
+        id: "Q6",
+        topic: "Creaming vs. Cracking",
+        bt: "BT4 (Analyze)",
+        text: "Which statement accurately contrasts 'creaming' and 'cracking' in an emulsion?",
+        options: ["Creaming is generally reversible by shaking, whereas cracking (coalescence) is irreversible separation of phases by simple shaking", "Cracking is easily fixed by gentle shaking, whereas creaming destroys the drug chemically", "Both creaming and cracking mean the bottle is empty", "Neither involves droplet movement"],
+        correctIndex: 0,
+        hint: "Concept Bridge: Creaming is concentration of intact droplets (reversible on shaking), whereas cracking involves coalescence and breakdown of the emulsifying film."
+      },
+      {
+        id: "Q7",
+        topic: "Ophthalmic Drops",
+        bt: "BT2 (Understand)",
+        text: "Which requirement is essential for ophthalmic (eye) drops compared with general oral liquids?",
+        options: ["Sterility and careful attention to ocular tolerance/isotonicity/particulate freedom", "High alcohol content to sting the eye", "Large coarse grit particles", "Unsterile tap-water preparation"],
+        correctIndex: 0,
+        hint: "Concept Bridge: Because the eye is delicate and prone to severe infection, ophthalmic preparations must be sterile and well tolerated."
+      },
+      {
+        id: "Q8",
+        topic: "Enemas & Douches",
+        bt: "BT2 (Understand)",
+        text: "Which pair correctly matches 'enema' and 'douche'?",
+        options: ["Enema: liquid introduced into the rectum; Douche: aqueous solution used to irrigate/wash a body cavity", "Enema: eye ointment; Douche: nasal spray", "Enema: throat lozenge; Douche: sublingual tablet", "Enema: metered inhaler; Douche: transdermal patch"],
+        correctIndex: 0,
+        hint: "Concept Bridge: Enemas are rectal liquid preparations, and douches are aqueous irrigating/cleansing solutions for body cavities."
+      }
+    ];
+
+    let appState = JSON.parse(localStorage.getItem('agcop_unit5_state')) || {
+      student: { name: '', roll: '', batch: 'Batch A' },
+      attempts: {},
+      feedback: { reflection: '', rating: '5' },
+      exitSurvey: { c1: '5', c2: '5', c3: '5' }
+    };
+
+    function persist() {
+      localStorage.setItem('agcop_unit5_state', JSON.stringify(appState));
+      renderLedgerAndReport();
+    }
+
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) {
+        btnEl.classList.add('active');
+      } else {
+        const matchingBtn = document.querySelector(`.nav-btn[onclick*="'${tabId}'"]`);
+        if (matchingBtn) matchingBtn.classList.add('active');
+      }
+      renderLedgerAndReport();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+
+      UNIT_QUESTIONS.forEach((q) => {
+        const record = appState.attempts[q.id] || { history: [], solved: false, firstTryCorrect: false };
+        const card = document.createElement('div');
+        card.className = 'q-card';
+
+        let statusBadge = `<span class="status-pill st-pending">Not Attempted</span>`;
+        if (record.solved && record.firstTryCorrect) {
+          statusBadge = `<span class="status-pill st-first">Mastered on 1st Attempt</span>`;
+        } else if (record.solved && !record.firstTryCorrect) {
+          statusBadge = `<span class="status-pill st-corrected">Self-Corrected (Wrong &rarr; Right)</span>`;
+        } else if (record.history.length > 0 && !record.solved) {
+          statusBadge = `<span class="status-pill st-pending">Reviewing Concept Hint...</span>`;
+        }
+
+        let optionsHtml = q.options.map((opt, optIdx) => {
+          let cls = 'opt-btn';
+          const wasTried = record.history.includes(optIdx);
+          if (wasTried && optIdx === q.correctIndex) {
+            cls += record.firstTryCorrect ? ' selected-correct' : ' self-corrected';
+          } else if (wasTried && optIdx !== q.correctIndex) {
+            cls += ' selected-wrong';
+          }
+          const marker = wasTried ? (optIdx === q.correctIndex ? ' &#10003;' : ' &#10007; (Initial Attempt)') : '';
+          return `<button class="${cls}" onclick="handleAnswer('${q.id}', ${optIdx})">${String.fromCharCode(65 + optIdx)}. ${opt}${marker}</button>`;
+        }).join('');
+
+        const showHint = record.history.length > 0 && (!record.firstTryCorrect);
+
+        card.innerHTML = `
+          <div class="card-title">
+            <span>${q.id}. ${q.topic} <span class="bt-badge">${q.bt}</span></span>
+            ${statusBadge}
+          </div>
+          <p style="font-size:14.5px; font-weight:600; margin-bottom:10px;">${q.text}</p>
+          <div>${optionsHtml}</div>
+          <div class="scaffold-box" style="display:${showHint ? 'block' : 'none'};">
+            <strong>Guided Concept Bridge:</strong> ${q.hint}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function handleAnswer(qId, optIdx) {
+      const q = UNIT_QUESTIONS.find(item => item.id === qId);
+      if (!appState.attempts[qId]) {
+        appState.attempts[qId] = { history: [], solved: false, firstTryCorrect: false };
+      }
+      const rec = appState.attempts[qId];
+      if (rec.solved) return;
+
+      if (!rec.history.includes(optIdx)) {
+        rec.history.push(optIdx);
+      }
+      if (optIdx === q.correctIndex) {
+        rec.solved = true;
+        rec.firstTryCorrect = (rec.history.length === 1);
+      }
+      persist();
+      renderQuiz();
+    }
+
+    function saveStudentMeta() {
+      appState.student.name = document.getElementById('stuName').value;
+      appState.student.roll = document.getElementById('stuRoll').value;
+      appState.student.batch = document.getElementById('stuBatch').value;
+      persist();
+    }
+
+    function saveFeedback() {
+      appState.feedback.reflection = document.getElementById('fbReflection').value;
+      appState.feedback.rating = document.getElementById('fbRating').value;
+      persist();
+      document.getElementById('fbSavedMsg').textContent = "Saved to Official Report!";
+    }
+
+    function saveExitSurvey() {
+      appState.exitSurvey = {
+        c1: document.getElementById('exit1').value,
+        c2: document.getElementById('exit2').value,
+        c3: document.getElementById('exit3').value
+      };
+      persist();
+      document.getElementById('exitSavedMsg').textContent = "Exit Survey Recorded!";
+    }
+
+    function renderLedgerAndReport() {
+      const tbody = document.getElementById('ledgerBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      let firstTryCount = 0;
+      let selfCorrectedCount = 0;
+
+      UNIT_QUESTIONS.forEach(q => {
+        const rec = appState.attempts[q.id] || { history: [], solved: false, firstTryCorrect: false };
+        let pathText = "Not attempted yet";
+        let statusHtml = `<span class="status-pill st-pending">Pending</span>`;
+
+        if (rec.history.length > 0) {
+          pathText = rec.history.map(i => `Option ${String.fromCharCode(65 + i)}`).join(" &rarr; ");
+        }
+
+        if (rec.solved && rec.firstTryCorrect) {
+          firstTryCount++;
+          statusHtml = `<span class="status-pill st-first">Direct Mastery (1st Attempt)</span>`;
+        } else if (rec.solved && !rec.firstTryCorrect) {
+          selfCorrectedCount++;
+          statusHtml = `<span class="status-pill st-corrected">Growth Trajectory: Self-Corrected</span>`;
+        }
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${q.id}</strong></td>
+            <td>${q.topic} (${q.bt})</td>
+            <td>${pathText}</td>
+            <td>${statusHtml}</td>
+          </tr>
+        `;
+      });
+
+      const totalQ = UNIT_QUESTIONS.length;
+      const totalSolved = firstTryCount + selfCorrectedCount;
+      const directScorePct = Math.round((totalSolved / totalQ) * 100);
+      const exitAvg = ((Number(appState.exitSurvey.c1) + Number(appState.exitSurvey.c2) + Number(appState.exitSurvey.c3)) / 3).toFixed(2);
+      const indirectPct = Math.round((exitAvg / 5) * 100);
+      const finalCoAttainment = Math.round(0.8 * directScorePct + 0.2 * indirectPct);
+
+      document.getElementById('copoLiveSummary').innerHTML = `
+        <span class="def-label">Live CO5 Attainment Computation (80% Direct + 20% Indirect)</span>
+        Direct Mastery Score: <strong>${directScorePct}%</strong> (${totalSolved}/${totalQ} competencies mastered, including <strong>${selfCorrectedCount}</strong> self-corrected growth items) |
+        Indirect Exit Survey Score: <strong>${indirectPct}%</strong> (${exitAvg}/5.0) |
+        <strong>Net CO5 Attainment: ${finalCoAttainment}%</strong>
+      `;
+
+      document.getElementById('reportOutput').innerHTML = `
+        <div style="border:1px solid #cbd5e1; border-radius:10px; padding:18px; background:#f8fafc; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div>
+              <p><strong>Student Name:</strong> ${appState.student.name || 'Not Entered'}</p>
+              <p><strong>Roll No / PRN:</strong> ${appState.student.roll || 'Not Entered'} | <strong>Batch:</strong> ${appState.student.batch}</p>
+            </div>
+            <div>
+              <p><strong>Subject:</strong> B.Pharm Pharmaceutics-I (Unit V)</p>
+              <p><strong>Academic Year:</strong> ${document.getElementById('acadYear').value} | <strong>Mentor:</strong> Dr. K. M. Karande</p>
+            </div>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Performance Metric</th><th>Count / Score</th><th>Pedagogical Interpretation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>First-Attempt Direct Mastery</td><td><strong>${firstTryCount} / ${totalQ}</strong></td><td>Immediate mastery of powder &amp; liquid dosage form concepts.</td></tr>
+            <tr style="background:#fffbeb;"><td><strong>Self-Corrected Progression (Wrong &rarr; Right)</strong></td><td><strong>${selfCorrectedCount} / ${totalQ}</strong></td><td>Successfully used guided concept hint to correct initial attempt.</td></tr>
+            <tr><td>Net CO5 Direct Competency Mastery</td><td><strong>${directScorePct}%</strong></td><td>Combined mastery after formative scaffolding.</td></tr>
+            <tr><td>CO5 Indirect Attainment (Exit Survey)</td><td><strong>${indirectPct}% (${exitAvg}/5)</strong></td><td>Student self-confidence rating across CO5 descriptors.</td></tr>
+            <tr style="background:#eff6ff;"><td><strong>Overall CO5 Attainment Index (80:20)</strong></td><td><strong>${finalCoAttainment}%</strong></td><td><strong>${finalCoAttainment >= 70 ? 'Target Attained (Level 3)' : 'In Progress — Continue Guided Review'}</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="def-box" style="margin-top:14px;">
+          <span class="def-label">Student NEP 2020 Experiential Reflection</span>
+          <p>${appState.feedback.reflection || 'No reflection submitted yet.'}</p>
+        </div>
+      `;
+    }
+
+    window.onload = function() {
+      document.getElementById('stuName').value = appState.student.name || '';
+      document.getElementById('stuRoll').value = appState.student.roll || '';
+      document.getElementById('stuBatch').value = appState.student.batch || 'Batch A';
+      document.getElementById('fbReflection').value = appState.feedback.reflection || '';
+      document.getElementById('fbRating').value = appState.feedback.rating || '5';
+      document.getElementById('exit1').value = appState.exitSurvey.c1 || '5';
+      document.getElementById('exit2').value = appState.exitSurvey.c2 || '5';
+      document.getElementById('exit3').value = appState.exitSurvey.c3 || '5';
+      renderQuiz();
+      renderLedgerAndReport();
+    };
+  </script>
+</body>
+</html>

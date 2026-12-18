@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit I: Introduction to Profession of Pharmacy | AGCOP Satara</title>
+  <style>
+    :root {
+      --crimson: #991b1b;
+      --crimson-dark: #7f1d1d;
+      --crimson-soft: #fef2f2;
+      --navy: #1e3a8a;
+      --royal: #1d4ed8;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg-page: #f8fafc;
+      --emerald-bg: #dcfce7;
+      --emerald-text: #166534;
+      --amber-bg: #fef3c7;
+      --amber-text: #92400e;
+      --rose-bg: #fee2e2;
+      --rose-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg-page); color: var(--slate-900); line-height: 1.6; }
+
+    /* INSTITUTIONAL HEADER (MATCHING SPECIMEN) */
+    .inst-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--slate-200);
+      padding: 16px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 16px; }
+    .logo-box {
+      width: 68px; height: 68px; border-radius: 10px;
+      border: 1px solid var(--slate-200); display: flex;
+      align-items: center; justify-content: center; background: #fff; overflow: hidden;
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+    .trust-name { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--crimson); text-transform: uppercase; }
+    .college-name { font-size: 22px; font-weight: 800; color: var(--slate-900); line-height: 1.2; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .pill { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+    .pill-blue { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .pill-rose { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+    .pill-green { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+
+    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .portal-bar { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .portal-tag { background: var(--slate-900); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.05em; }
+    .btn-report {
+      background: var(--royal); color: #fff; border: none; padding: 8px 14px;
+      border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .btn-report:hover { background: var(--navy); }
+
+    /* TWO-ROW NAVIGATION TABS */
+    .nav-wrapper { background: #fff; border-bottom: 1px solid var(--slate-200); padding: 12px 24px; }
+    .nav-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 8px; }
+    .nav-row:last-child { margin-bottom: 0; }
+    .nav-btn {
+      background: #fff; border: 1px solid var(--slate-200); color: var(--slate-700);
+      padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--slate-100); }
+    .nav-btn.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+    .nav-btn.sub-tab.active { background: var(--slate-900); color: #fff; border-color: var(--slate-900); }
+
+    /* MAIN CONTAINER & CARDS */
+    .container { max-width: 1240px; margin: 24px auto; padding: 0 20px; }
+    .section-view { display: none; }
+    .section-view.active { display: block; }
+
+    .hero-banner {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 12px;
+      padding: 20px 24px; margin-bottom: 20px;
+    }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; color: var(--crimson); text-transform: uppercase; letter-spacing: 0.06em; }
+    .hero-title { font-size: 22px; font-weight: 800; color: var(--slate-900); margin: 4px 0; }
+    .hero-sub { font-size: 14px; color: var(--slate-600); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px; }
+    .card {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 12px;
+      padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); margin-bottom: 18px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; color: var(--slate-900); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+
+    /* LECTURE & DEFINITION STYLING */
+    .lecture-block { border-left: 4px solid var(--crimson); padding-left: 16px; margin-bottom: 24px; }
+    .sub-heading { font-size: 15px; font-weight: 700; color: var(--navy); margin: 14px 0 8px 0; }
+    .def-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid var(--royal);
+      padding: 12px 16px; border-radius: 8px; margin: 10px 0; font-size: 14px;
+    }
+    .def-label { font-weight: 800; color: var(--navy); text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em; display: block; margin-bottom: 3px; }
+    .bt-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: #e0e7ff; color: #3730a3; }
+    ul.clean-list, ol.clean-list { margin: 8px 0 12px 22px; font-size: 14px; }
+    ul.clean-list li, ol.clean-list li { margin-bottom: 6px; }
+
+    /* TABLES */
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+    th, td { border: 1px solid var(--slate-200); padding: 10px 12px; text-align: left; }
+    th { background: var(--slate-100); font-weight: 700; color: var(--slate-900); }
+
+    /* INTERACTIVE SVG CONCEPT MAP & DIAGRAMS */
+    .diagram-box {
+      background: #ffffff; border: 1px dashed #94a3b8; border-radius: 10px;
+      padding: 16px; margin: 14px 0; text-align: center; overflow-x: auto;
+    }
+    .rx-part { cursor: pointer; transition: 0.2s; padding: 8px; border-radius: 6px; border: 1px solid transparent; }
+    .rx-part:hover { background: #fef2f2; border-color: var(--crimson); }
+
+    /* ADAPTIVE QUIZ & TELEMETRY */
+    .student-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; background: #fff; padding: 16px; border-radius: 12px;
+      border: 1px solid var(--slate-200); margin-bottom: 18px;
+    }
+    .input-group label { display: block; font-size: 12px; font-weight: 700; color: var(--slate-700); margin-bottom: 4px; }
+    .input-group input, .input-group select, textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;
+    }
+    .q-card { border: 1px solid var(--slate-200); border-radius: 10px; padding: 16px; margin-bottom: 14px; background: #fff; }
+    .opt-btn {
+      display: block; width: 100%; text-align: left; padding: 10px 14px; margin: 6px 0;
+      border: 1px solid var(--slate-200); border-radius: 8px; background: #fff;
+      cursor: pointer; font-size: 14px; transition: 0.15s;
+    }
+    .opt-btn:hover { background: var(--slate-100); }
+    .opt-btn.selected-correct { background: var(--emerald-bg); border-color: #22c55e; color: var(--emerald-text); font-weight: 700; }
+    .opt-btn.selected-wrong { background: var(--rose-bg); border-color: #ef4444; color: var(--rose-text); }
+    .opt-btn.self-corrected { background: var(--amber-bg); border-color: #f59e0b; color: var(--amber-text); font-weight: 700; }
+
+    .scaffold-box {
+      display: none; margin-top: 10px; padding: 12px; border-radius: 8px;
+      background: #eff6ff; border: 1px solid #93c5fd; font-size: 13.5px; color: #1e3a8a;
+    }
+    .status-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .st-first { background: var(--emerald-bg); color: var(--emerald-text); }
+    .st-corrected { background: var(--amber-bg); color: var(--amber-text); }
+    .st-pending { background: var(--rose-bg); color: var(--rose-text); }
+
+    @media print {
+      .nav-wrapper, .btn-report, .no-print { display: none !important; }
+      .section-view { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- INSTITUTIONAL HEADER -->
+  <header class="inst-header">
+    <div class="brand-left">
+      <div class="logo-box">
+        <img src="sawkar-logo.png" alt="Institute Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <svg style="display:none; width:56px; height:56px;" viewBox="0 0 100 100">
+          <path d="M15 10 H85 V52 C85 75 50 92 50 92 C50 92 15 75 15 52 Z" fill="#b91c1c" stroke="#1e293b" stroke-width="3"/>
+          <rect x="20" y="28" width="60" height="22" fill="#ffffff"/>
+          <text x="50" y="42" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#0f172a">SAWKAR</text>
+          <text x="50" y="70" font-size="8" font-weight="bold" text-anchor="middle" fill="#ffffff">AGCOP</text>
+        </svg>
+      </div>
+      <div>
+        <div class="trust-name">SAMARTH EDUCATION TRUST'S</div>
+        <div class="college-name">Arvind Gavali College of Pharmacy, Satara</div>
+        <div class="badge-row">
+          <span class="pill pill-blue">Department of Pharmaceutics</span>
+          <span class="pill pill-rose">First-Year B.Pharm (PCI &amp; NEP 2020 Aligned)</span>
+          <span class="pill pill-green">Mentor: Dr. K. M. Karande</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="portal-bar">
+        <span class="portal-tag">STUDENT LEARNING PORTAL</span>
+        <span>Academic Year:</span>
+        <select id="acadYear" style="padding:4px 8px; border-radius:6px; border:1px solid #cbd5e1;">
+          <option value="2026-27" selected>2026-27</option>
+          <option value="2027-28">2027-28</option>
+        </select>
+      </div>
+      <button class="btn-report" onclick="switchTab('tab-report')">
+        Official CO-PO &amp; Progress Report
+      </button>
+    </div>
+  </header>
+
+  <!-- TWO-ROW NAVIGATION -->
+  <nav class="nav-wrapper">
+    <div class="nav-row">
+      <button class="nav-btn active" onclick="switchTab('tab-syllabus', this)">Syllabus &amp; COs</button>
+      <button class="nav-btn" onclick="switchTab('tab-study', this)">Lecture-Wise Study &amp; Definitions</button>
+      <button class="nav-btn" onclick="switchTab('tab-visuals', this)">Concept Maps &amp; Visuals</button>
+      <button class="nav-btn" onclick="switchTab('tab-assess', this)">Adaptive Assessment</button>
+      <button class="nav-btn" onclick="switchTab('tab-feedback', this)">Feedback &amp; NEP Log</button>
+      <button class="nav-btn" onclick="switchTab('tab-exit', this)">Course Exit Survey</button>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn sub-tab" onclick="switchTab('tab-copo', this)">CO-PO Attainment</button>
+      <button class="nav-btn sub-tab" onclick="switchTab('tab-ledger', this)">Wrong-to-Right Audit Ledger</button>
+      <button class="nav-btn sub-tab" onclick="switchTab('tab-report', this)">Cumulative Student Report</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- TAB 1: SYLLABUS & COURSE OUTCOMES -->
+    <section id="tab-syllabus" class="section-view active">
+      <div class="hero-banner">
+        <div class="hero-eyebrow">B.PHARM &bull; PHARMACEUTICS-I (THEORY) &bull; UNIT I (9 LECTURE HOURS)</div>
+        <div class="hero-title">Introduction to the Profession of Pharmacy, Pharmacopoeias &amp; Prescription</div>
+        <div class="hero-sub">Aligned with NEP 2020 Multidisciplinary &amp; Competency-Based Learning Framework.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Course Objectives &amp; Unit I Alignment</div>
+          <p style="font-size:14px; margin-bottom:10px;"><strong>Objective 1:</strong> Provide knowledge about the evolution and development of the Pharmacy profession in India and the growth of Pharmaceutical Industries over the years.</p>
+          <p style="font-size:14px; margin-bottom:10px;"><strong>Objective 2:</strong> Provide understanding of different types of pharmacopoeias and other official books in maintaining the standards of medicines.</p>
+          <div class="def-box">
+            <span class="def-label">Target Course Outcome (CO1)</span>
+            Upon successful completion of Unit I, students will be able to <strong>describe the history and evolution of the pharmacy profession, including pharmacopoeial practices and prescription handling</strong> (Bloom's Levels: BT1 Remember, BT2 Understand, BT3 Apply).
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Unit I Lecture-Wise Lesson Plan (9 Hours)</div>
+          <table>
+            <thead>
+              <tr><th>Lect.</th><th>Syllabus Topic</th><th>Bloom's</th><th>NEP 2020 Activity</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>L1–L2</td><td>History of Pharmacy in India: Education, Industry &amp; Associations</td><td>BT1, BT2</td><td>Milestone Timeline Mapping</td></tr>
+              <tr><td>L3–L4</td><td>Scope of Pharmacy: Community, Hospital, Clinical, Corporate/Industry, Govt &amp; Startups</td><td>BT2, BT3</td><td>Career Pathway Matrix</td></tr>
+              <tr><td>L5–L7</td><td>Pharmacopoeias (IP, BP, USP, BPC, Int. Ph., NFI), Complete Structure &amp; Model IP Monograph</td><td>BT2, BT4</td><td>Monograph &amp; Annexure Audit</td></tr>
+              <tr><td>L8–L9</td><td>Prescription: Parts, Handling, Errors &amp; Latin Terminology</td><td>BT2, BT3</td><td>Prescription Error Clinic</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LECTURE-WISE DETAILED STUDY & DEFINITIONS -->
+    <section id="tab-study" class="section-view">
+      <div class="hero-banner">
+        <div class="hero-eyebrow">STRUCTURED STUDY MODULE &bull; DEFINITIONS &amp; DETAILED NOTES</div>
+        <div class="hero-title">Unit I Complete Concept &amp; Definition Repository</div>
+        <div class="hero-sub">Every syllabus sub-point includes a formal definition, clear explanation, and structured tables in simple English.</div>
+      </div>
+
+      <!-- TOPIC 1 -->
+      <div class="card lecture-block">
+        <div class="card-title">
+          <span>1. History of the Profession of Pharmacy in India (Lectures 1–2)</span>
+          <span class="bt-badge">BT1–BT2 &bull; CO1</span>
+        </div>
+        <div class="def-box">
+          <span class="def-label">Formal Definition — Pharmacy</span>
+          <strong>Pharmacy</strong> is the health profession that links chemical sciences with health sciences and is charged with ensuring the safe, effective, and rational discovery, production, standardization, dispensing, and clinical use of medications.
+        </div>
+        <p style="font-size:14px; margin-bottom:10px;">
+          Modern pharmaceutical education in India began in <strong>1881</strong> at Madras Medical College (Chemist &amp; Druggist course), followed by the landmark establishment of the first degree-level <strong>B.Pharm program in 1937</strong> at Banaras Hindu University (BHU) by <strong>Prof. Mahadeva Lal Schroff</strong>, revered as the <em>Father of Indian Pharmacy Education</em>.
+        </p>
+        <table>
+          <thead>
+            <tr><th>Year</th><th>Milestone Event</th><th>Significance to Indian Pharmacy</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1901</td><td>Bengal Chemical &amp; Pharmaceutical Works</td><td>Founded by Acharya P. C. Ray; pioneered indigenous Indian drug manufacturing.</td></tr>
+            <tr><td>1930–31</td><td>Drugs Enquiry Committee (Chopra Committee)</td><td>Recommended statutory regulation of drugs and formal pharmacy education.</td></tr>
+            <tr><td>1940</td><td>Drugs and Cosmetics Act, 1940 (Rules 1945)</td><td>Established legal standards for import, manufacture, distribution, and sale of drugs.</td></tr>
+            <tr><td>1948</td><td>Pharmacy Act, 1948</td><td>Regulated the profession of pharmacy and led to the constitution of PCI (1949).</td></tr>
+            <tr><td>1955</td><td>First Edition of Indian Pharmacopoeia (IP)</td><td>Published by Govt. of India under chairmanship of Dr. B. N. Ghosh.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TOPIC 2 -->
+      <div class="card lecture-block">
+        <div class="card-title">
+          <span>2. Widened Scope of the Pharmacy Profession (Lectures 3–4)</span>
+          <span class="bt-badge">BT2–BT3 &bull; CO1</span>
+        </div>
+
+        <div class="def-box">
+          <span class="def-label">Formal Definitions — Modern Pharmacy Practice</span>
+          <strong>Community Pharmacist:</strong> A licensed frontline healthcare professional in a retail pharmacy who dispenses medicines, verifies prescriptions, counsels patients on safe medicine use, and maintains statutory drug registers.<br/>
+          <strong>Clinical &amp; Hospital Pharmacist:</strong> A healthcare specialist working alongside doctors and nurses in hospitals to optimize drug therapy, prevent adverse drug reactions (ADRs), and ensure rational prescribing.<br/>
+          <strong>Industrial &amp; Corporate Pharmacist:</strong> A pharmaceutical scientist or specialist engaged in drug discovery, formulation development, manufacturing, quality testing, regulatory approvals, drug safety, or healthcare data management.
+        </div>
+
+        <h4 class="sub-heading">2.1 Traditional Healthcare Practice (Community &amp; Hospital)</h4>
+        <table>
+          <thead>
+            <tr><th>Domain</th><th>Work Setting</th><th>Key Responsibilities &amp; Significance</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Community / Retail Pharmacy</strong></td>
+              <td>Independent medical stores, chain pharmacies, Jan Aushadhi Kendras</td>
+              <td>Validating prescriptions, dispensing medicines accurately, counseling patients on dose timing and side effects, maintaining cold-chain storage (2–8&deg;C) for insulin/vaccines, and keeping Schedule H, H1, and X narcotic registers.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Hospital &amp; Clinical Pharmacy</strong></td>
+              <td>Government &amp; multi-specialty hospitals, ICUs, oncology/pediatric wards</td>
+              <td>Participating in ward rounds, advising doctors on drug interactions and renal/hepatic dose adjustments, Therapeutic Drug Monitoring (TDM), and serving on the Drug &amp; Therapeutics Committee (DTC).</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4 class="sub-heading">2.2 Industrial &amp; Corporate Pharmacy Roles (High-Growth Career Pathways)</h4>
+        <table>
+          <thead>
+            <tr><th>Corporate / Industrial Department</th><th>Full Form / Area</th><th>What a Pharmacist Does (Simple Explanation)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. R&amp;D and F&amp;D</strong></td>
+              <td>Research &amp; Development / Formulation &amp; Development</td>
+              <td>Discovers new drug molecules (R&amp;D) and designs stable, effective tablets, capsules, syrups, injections, or novel drug delivery systems (F&amp;D) using Quality by Design (QbD).</td>
+            </tr>
+            <tr>
+              <td><strong>2. Production &amp; Manufacturing</strong></td>
+              <td>Bulk Drug (API) &amp; Formulation Plants</td>
+              <td>Manages large-scale manufacturing of tablets, liquids, sterile injectables, and ointments while strictly following Good Manufacturing Practices (GMP) and Standard Operating Procedures (SOPs).</td>
+            </tr>
+            <tr>
+              <td><strong>3. Quality Control (QC)</strong></td>
+              <td>Analytical &amp; Microbiological Testing Labs</td>
+              <td>Tests raw materials, packaging materials, in-process samples, and finished batches using HPLC, UV spectrophotometers, dissolution testers, and sterility tests to confirm pharmacopoeial compliance.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Quality Assurance (QA)</strong></td>
+              <td>Quality Management &amp; Audit Systems</td>
+              <td>Prevents errors before they happen by auditing manufacturing steps, validating equipment/processes, reviewing Batch Manufacturing Records (BMR), and approving batch release.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Regulatory Affairs (RA)</strong></td>
+              <td>National &amp; International Drug Approvals</td>
+              <td>Prepares and submits technical dossiers (CTD/eCTD) to regulatory bodies like CDSCO (India), USFDA (USA), and EMA (Europe) to get legal permission to market medicines.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Pharmacovigilance (PV)</strong></td>
+              <td>Drug Safety &amp; ADR Monitoring</td>
+              <td>Collects, evaluates, and reports Adverse Drug Reactions (ADRs) from clinical trials and marketed drugs (e.g., under PvPI in India) to protect patient safety worldwide.</td>
+            </tr>
+            <tr>
+              <td><strong>7. Intellectual Property Rights (IPR)</strong></td>
+              <td>Patents, Trademarks &amp; Legal Strategy</td>
+              <td>Drafts and files patents for new drug molecules, formulations, and manufacturing processes; checks patent expiry dates so generic medicines can be launched legally.</td>
+            </tr>
+            <tr>
+              <td><strong>8. Medical Writing &amp; Scientific Communication</strong></td>
+              <td>Clinical &amp; Regulatory Documentation</td>
+              <td>Writes clinical trial protocols, investigator brochures, patient information leaflets (PILs), research articles, and regulatory summary reports in clear scientific English.</td>
+            </tr>
+            <tr>
+              <td><strong>9. Medical Coding &amp; Healthcare Analytics</strong></td>
+              <td>Clinical Data &amp; Insurance Systems</td>
+              <td>Translates medical diagnoses, procedures, and adverse events into standardized international codes (such as MedDRA, ICD-10, WHO-DD) for clinical trials and global health databases.</td>
+            </tr>
+            <tr>
+              <td><strong>10. Clinical Research (CROs)</strong></td>
+              <td>Clinical Trial Management</td>
+              <td>Coordinates Phase I–IV human clinical trials, ensures ethical compliance (Declaration of Helsinki &amp; GCP), and verifies patient trial data.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4 class="sub-heading">2.3 Entrepreneurship, Startups, Own Industry &amp; Government Jobs</h4>
+        <ul class="clean-list">
+          <li><strong>Own Retail / Wholesale Business:</strong> Opening a licensed retail pharmacy, wholesale drug distribution agency, or franchise medical store.</li>
+          <li><strong>Own Pharmaceutical / Nutraceutical / Cosmetic Industry:</strong> Setting up an MSME manufacturing unit for herbal/Ayurvedic products, cosmetics, surgical dressings, or third-party contract manufacturing.</li>
+          <li><strong>Healthcare &amp; Pharma Startups:</strong> Launching digital tele-pharmacy platforms, AI-based medication adherence apps, diagnostic centers, or custom compounding services.</li>
+          <li><strong>Government Sector Jobs:</strong> Serving as a <strong>Drug Inspector (DI)</strong>, <strong>Government Analyst</strong> in State/Central Drug Testing Laboratories, <strong>Hospital Pharmacist</strong> in Railways/ESIC/Armed Forces/State Health Services, or <strong>Academic Faculty &amp; Researcher</strong> in PCI-approved institutions.</li>
+        </ul>
+      </div>
+
+      <!-- TOPIC 3 -->
+      <div class="card lecture-block">
+        <div class="card-title">
+          <span>3. Pharmacopoeias, Complete Structure (Index to Annexures) &amp; Model IP Monograph (Lectures 5–7)</span>
+          <span class="bt-badge">BT2–BT4 &bull; CO1</span>
+        </div>
+
+        <div class="def-box">
+          <span class="def-label">Formal Definitions — Pharmacopoeia, Formulary &amp; Monograph</span>
+          <strong>Pharmacopoeia:</strong> An official, legally binding book of drug standards (from Greek <em>pharmakon</em> = drug, <em>poiein</em> = to make) published by a government or recognized authority specifying tests and limits for identity, purity, strength, and quality of medicines.<br/>
+          <strong>Formulary (e.g., NFI):</strong> A clinical guidance manual listing officially approved medicines along with their therapeutic indications, doses, contraindications, precautions, and adverse effects to help doctors and pharmacists prescribe and dispense rationally.<br/>
+          <strong>Monograph:</strong> A complete, individual quality specification entry inside a pharmacopoeia for a specific active ingredient, excipient, or dosage form.
+        </div>
+
+        <h4 class="sub-heading">3.1 Major Official Pharmacopoeias &amp; Compendia</h4>
+        <table>
+          <thead>
+            <tr><th>Compendium</th><th>Publishing Authority</th><th>Legal Status &amp; Significance</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Indian Pharmacopoeia (IP)</strong></td><td>Indian Pharmacopoeia Commission (IPC), Ministry of Health &amp; Family Welfare, Govt. of India</td><td>Official book of standards for drugs manufactured, imported, or sold in India under the Drugs and Cosmetics Act, 1940.</td></tr>
+            <tr><td><strong>British Pharmacopoeia (BP)</strong></td><td>Medicines and Healthcare products Regulatory Agency (MHRA), UK</td><td>Official UK drug standards; historically served as the model for Commonwealth pharmacopoeias.</td></tr>
+            <tr><td><strong>United States Pharmacopeia (USP–NF)</strong></td><td>United States Pharmacopeial Convention (USA)</td><td>Official US standards; globally respected for dissolution testing, reference standards, and excipient monographs (National Formulary).</td></tr>
+            <tr><td><strong>British Pharmaceutical Codex (BPC)</strong></td><td>Royal Pharmaceutical Society of Great Britain</td><td>Provides technical details on drug actions, clinical uses, side effects, and standards for non-official preparations.</td></tr>
+            <tr><td><strong>International Pharmacopoeia (Ph. Int.)</strong></td><td>World Health Organization (WHO), Geneva</td><td>Provides recommended global quality specifications to harmonize drug standards and support developing nations.</td></tr>
+            <tr><td><strong>National Formulary of India (NFI)</strong></td><td>Indian Pharmacopoeia Commission (IPC)</td><td>Guidance book for physicians, pharmacists, and nurses on rational drug therapy, pediatric/adult doses, and ADR management.</td></tr>
+          </tbody>
+        </table>
+
+        <h4 class="sub-heading">3.2 Complete Anatomy / Components of a Pharmacopoeia (From Front Index to Back Index)</h4>
+        <p style="font-size:14.5px; margin-bottom:8px;">
+          A modern pharmacopoeia (such as the multi-volume <strong>Indian Pharmacopoeia</strong>) is organized in a strict logical sequence from front to back so any analyst, manufacturer, or regulator can find and apply standards without confusion:
+        </p>
+        <table>
+          <thead>
+            <tr><th>Section Order</th><th>Component of Pharmacopoeia</th><th>Significance in Simple Words (Why It Is Included)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Front Matter</strong></td>
+              <td>Title Page, Legal Authority, Preface &amp; IPC Committee Members</td>
+              <td>Establishes the legal validity of the edition, the effective date from which its standards become mandatory by law, and acknowledges the scientific experts who drafted it.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Front Index</strong></td>
+              <td>Table of Contents &amp; List of New / Omitted / Amended Monographs</td>
+              <td>Acts as a roadmap to the volumes and immediately alerts manufacturers and testing labs about newly added drugs, revised test limits, or obsolete drugs removed from the edition.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Legal Notices</strong></td>
+              <td>Statutory &amp; Legal Interpretation Rules</td>
+              <td>Explains how courts and drug inspectors enforce IP standards—for example, clarifying that any drug labeled "IP" must meet all monograph standards throughout its shelf life.</td>
+            </tr>
+            <tr>
+              <td><strong>4. General Notices</strong></td>
+              <td>Universal Rules for All Monographs</td>
+              <td>Defines common terms used across every monograph so they do not have to be repeated thousands of times (e.g., exact meanings of "room temperature", "cold place", "freely soluble", "water bath", rounding of numbers, and container types).</td>
+            </tr>
+            <tr>
+              <td><strong>5. General Chapters &amp; Appendices (Annexures)</strong></td>
+              <td>Standardized Test Methods, Apparatus &amp; Reference Tables</td>
+              <td>Provides step-by-step instructions for universal laboratory tests referenced inside monographs—including <strong>Chromatography (HPLC, TLC, GC)</strong>, <strong>Spectrophotometry (UV-Vis, IR)</strong>, <strong>Dissolution &amp; Disintegration tests</strong>, <strong>Limit tests (Chloride, Sulfate, Iron, Heavy Metals, Arsenic)</strong>, <strong>Sterility &amp; Bacterial Endotoxin (LAL) tests</strong>, <strong>Microbial contamination limits</strong>, and <strong>Biological assays</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Reagents, Solutions &amp; Reference Standards</strong></td>
+              <td>Specifications for Analytical Reagents, Volumetric Solutions &amp; IP Reference Substances (IPRS)</td>
+              <td>Ensures every laboratory uses chemicals of identical purity, standardized molarity/normality (e.g., 0.1 M NaOH), and certified pure reference standards (IPRS) so test results match across India.</td>
+            </tr>
+            <tr>
+              <td><strong>7. Individual Monographs (Main Body)</strong></td>
+              <td>Alphabetical Standards for APIs, Excipients, Dosage Forms, Vaccines &amp; Herbals</td>
+              <td>The core of the pharmacopoeia: gives exact quality specifications (Identification, Purity, Assay, Storage) for every individual drug substance and finished medicine.</td>
+            </tr>
+            <tr>
+              <td><strong>8. Back Index</strong></td>
+              <td>Comprehensive Alphabetical &amp; Cross-Reference Index</td>
+              <td>Lists every drug, synonym, chemical name, dosage form, and test method with exact volume and page numbers for instant lookup during lab testing or inspection.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4 class="sub-heading">3.3 Study of One Model IP Monograph (Example: Paracetamol Tablets IP)</h4>
+        <ul class="clean-list">
+          <li><strong>1. Official Title:</strong> Paracetamol Tablets IP (contains not less than 95.0% and not more than 105.0% of the stated amount of Paracetamol, C<sub>8</sub>H<sub>9</sub>NO<sub>2</sub>).</li>
+          <li><strong>2. Category:</strong> Analgesic and Antipyretic (relieves pain and reduces fever).</li>
+          <li><strong>3. Description &amp; Identification:</strong> White, circular, uncoated or film-coated tablets; identified via UV absorption spectrum (maximum at ~257 nm in 0.01 M NaOH) and Thin-Layer Chromatography (TLC) against Paracetamol IPRS.</li>
+          <li><strong>4. Quality Control Tests:</strong> <em>Uniformity of Weight</em> (ensures equal tablet mass), <em>Disintegration Test</em> (must break up within 15 minutes for uncoated tablets), <em>Dissolution Test</em> (not less than 80% dissolved in 45 minutes), and <em>Related Substances</em> (limits toxic impurity 4-aminophenol).</li>
+          <li><strong>5. Assay:</strong> Quantitative estimation by UV spectrophotometry or HPLC to verify exact drug strength.</li>
+          <li><strong>6. Storage:</strong> Store protected from light and moisture in a well-closed container.</li>
+        </ul>
+      </div>
+
+      <!-- TOPIC 4 -->
+      <div class="card lecture-block">
+        <div class="card-title">
+          <span>4. Prescription: Parts, Handling, Errors &amp; Latin Terminology (Lectures 8–9)</span>
+          <span class="bt-badge">BT2–BT3 &bull; CO1</span>
+        </div>
+
+        <div class="def-box">
+          <span class="def-label">Formal Definition — Prescription</span>
+          A <strong>Prescription</strong> is a written, dated, and signed medico-legal order from a Registered Medical Practitioner (physician, dentist, or authorized prescriber) directing a licensed pharmacist to compound and/or dispense a specific medicine in a stated quantity for a named patient with clear usage instructions.
+        </div>
+
+        <h4 class="sub-heading">4.1 Eight Standard Parts of a Prescription</h4>
+        <ol class="clean-list">
+          <li><strong>Prescriber Information:</strong> Name, qualification, clinic/hospital address, phone number, and Medical Council Registration Number (proves legal authority to prescribe).</li>
+          <li><strong>Date:</strong> Essential to prevent misuse of expired prescriptions, especially for habit-forming or narcotic drugs (Schedule H1/X).</li>
+          <li><strong>Patient Information:</strong> Full name, age, sex, and body weight (vital for pediatric/geriatric dose verification and preventing mix-ups between family members).</li>
+          <li><strong>Superscription:</strong> Represented by the symbol <strong><code>Rx</code></strong> (Latin <em>Recipe</em> = "Take thou"), marking the start of the medication order.</li>
+          <li><strong>Inscription (Main Body):</strong> Names and exact quantities/strengths of active ingredients (basis), adjuvants, and vehicles.</li>
+          <li><strong>Subscription:</strong> Compounding and dispensing directions from the doctor to the pharmacist (e.g., <em>M. ft. mist. Mitte 60 mL</em> = Mix and make a mixture, send 60 mL).</li>
+          <li><strong>Signatura (Sig.):</strong> Instructions to be written on the container label for the patient (how much to take, how often, route, and before/after food).</li>
+          <li><strong>Renewal Instructions &amp; Prescriber's Signature:</strong> States whether the prescription may be repeated (refilled) and bears the doctor's handwritten or legally authenticated signature.</li>
+        </ol>
+
+        <h4 class="sub-heading">4.2 Errors in Prescription (Very Important Exam Topic!)</h4>
+        <div class="def-box">
+          <span class="def-label">Formal Definition — Prescription Error</span>
+          A <strong>Prescription Error</strong> is any preventable mistake occurring during the writing, interpretation, or transmission of a prescription that can lead to dispensing the wrong drug, wrong dose, wrong dosage form, or harmful drug interaction.
+        </div>
+        <table>
+          <thead>
+            <tr><th>Type of Prescription Error</th><th>Simple Explanation &amp; Real Example</th><th>Pharmacist's Prevention Rule</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Abbreviation &amp; Illegible Handwriting Errors</strong></td>
+              <td>Poor handwriting or unsafe abbreviations cause mix-ups (e.g., writing <code>U</code> for Units misread as <code>0</code>, turning 10 U insulin into 100 U; or <code>q.d.</code> misread as <code>q.i.d.</code>).</td>
+              <td>Never guess unclear handwriting; write "Units" in full and call the prescriber to verify before dispensing.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Look-Alike / Sound-Alike (LASA) Drug Name Errors</strong></td>
+              <td>Confusing drugs with similar spelling or sound (e.g., <em>Prednisolone</em> vs. <em>Prednisone</em>; <em>Cefotaxime</em> vs. <em>Ceftriaxone</em>; <em>Losec</em> vs. <em>Lasix</em>).</td>
+              <td>Check therapeutic indication, use Tall-Man lettering on shelves (prednisoLONE vs. predniSONE), and double-check labels.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Incorrect Strength, Dose or Decimal Point Error</strong></td>
+              <td>Missing a leading zero (writing <code>.5 mg</code> instead of <code>0.5 mg</code>, misread as 5 mg—a 10-fold overdose!) or adding a trailing zero (<code>5.0 mg</code> misread as 50 mg).</td>
+              <td>Always use a leading zero (<code>0.5 mg</code>), never use a trailing zero (<code>5 mg</code>), and verify pediatric mg/kg doses.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Wrong Dosage Form or Route of Administration</strong></td>
+              <td>Prescribing eye drops instead of ear drops, or sustained-release (SR) tablets with instructions to crush/chew them (destroying controlled release).</td>
+              <td>Verify anatomical route on label ("For Ophthalmic Use Only") and counsel patients never to crush SR/enteric-coated tablets.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Incompatibility &amp; Drug–Drug Interaction Errors</strong></td>
+              <td>Prescribing two drugs that react chemically in the bottle (physical/chemical incompatibility) or harm the patient together (e.g., Aspirin + Warfarin bleeding risk; Tetracycline + Milk/Calcium blocking absorption).</td>
+              <td>Screen every prescription for therapeutic duplications, drug-drug, and drug-food interactions.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Omission Errors (Missing Information)</strong></td>
+              <td>Omitting patient age/weight, drug strength, frequency, or prescriber's signature/date.</td>
+              <td>Check all 8 parts of the prescription upon receiving it at the counter.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4 class="sub-heading">4.3 Essential Latin Terms Related to Prescriptions</h4>
+        <table>
+          <thead>
+            <tr><th>Latin Term / Abbr.</th><th>Full Latin Expansion</th><th>English Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Rx</code></td><td><em>Recipe</em></td><td>Take thou</td></tr>
+            <tr><td><code>o.d.</code></td><td><em>Omni die</em></td><td>Once a day</td></tr>
+            <tr><td><code>b.i.d. / b.d.</code></td><td><em>Bis in die</em></td><td>Twice a day</td></tr>
+            <tr><td><code>t.i.d. / t.d.s.</code></td><td><em>Ter in die / Ter die sumendum</em></td><td>Three times a day</td></tr>
+            <tr><td><code>q.i.d.</code></td><td><em>Quater in die</em></td><td>Four times a day</td></tr>
+            <tr><td><code>a.c. / p.c.</code></td><td><em>Ante cibos / Post cibos</em></td><td>Before meals / After meals</td></tr>
+            <tr><td><code>h.s.</code></td><td><em>Hora somni</em></td><td>At bedtime</td></tr>
+            <tr><td><code>p.r.n. / s.o.s.</code></td><td><em>Pro re nata / Si opus sit</em></td><td>When required / If needed in emergency</td></tr>
+            <tr><td><code>q.s.</code></td><td><em>Quantum sufficiat</em></td><td>As much as suffices</td></tr>
+            <tr><td><code>M. ft. mist.</code></td><td><em>Misce fiat mistura</em></td><td>Mix and make a mixture</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: CONCEPT MAPS, TREE DIAGRAMS & INTERACTIVE VISUALS -->
+    <section id="tab-visuals" class="section-view">
+      <div class="hero-banner">
+        <div class="hero-eyebrow">VISUAL COGNITION &bull; TREE DIAGRAMS &amp; INTERACTIVE ANATOMY</div>
+        <div class="hero-title">Unit I Concept Maps &amp; Interactive Visual Explorers</div>
+        <div class="hero-sub">Click or hover over diagram nodes to inspect pharmacopoeial hierarchies and prescription parts.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Tree Diagram: Hierarchy of Official Drug Compendia</div>
+        <div class="diagram-box">
+          <svg width="780" height="240" viewBox="0 0 780 240">
+            <rect x="255" y="10" width="270" height="42" rx="8" fill="#991b1b"/>
+            <text x="390" y="36" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">OFFICIAL DRUG STANDARDS &amp; COMPENDIA</text>
+            <line x1="390" y1="52" x2="390" y2="80" stroke="#475569" stroke-width="2"/>
+            <line x1="130" y1="80" x2="650" y2="80" stroke="#475569" stroke-width="2"/>
+            <line x1="130" y1="80" x2="130" y2="105" stroke="#475569" stroke-width="2"/>
+            <line x1="390" y1="80" x2="390" y2="105" stroke="#475569" stroke-width="2"/>
+            <line x1="650" y1="80" x2="650" y2="105" stroke="#475569" stroke-width="2"/>
+
+            <rect x="30" y="105" width="200" height="36" rx="6" fill="#1e3a8a"/>
+            <text x="130" y="128" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">National (India - IPC)</text>
+            <rect x="30" y="155" width="95" height="65" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
+            <text x="77" y="182" fill="#1e3a8a" font-size="12" font-weight="bold" text-anchor="middle">IP (2022)</text>
+            <text x="77" y="200" fill="#334155" font-size="10" text-anchor="middle">Legal Standards</text>
+            <rect x="135" y="155" width="95" height="65" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
+            <text x="182" y="182" fill="#1e3a8a" font-size="12" font-weight="bold" text-anchor="middle">NFI (6th Ed)</text>
+            <text x="182" y="200" fill="#334155" font-size="10" text-anchor="middle">Rational Therapy</text>
+
+            <rect x="290" y="105" width="200" height="36" rx="6" fill="#047857"/>
+            <text x="390" y="128" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">Major Foreign Compendia</text>
+            <rect x="290" y="155" width="95" height="65" rx="6" fill="#ecfdf5" stroke="#059669"/>
+            <text x="337" y="182" fill="#065f46" font-size="12" font-weight="bold" text-anchor="middle">BP &amp; BPC</text>
+            <text x="337" y="200" fill="#334155" font-size="10" text-anchor="middle">UK Standards</text>
+            <rect x="395" y="155" width="95" height="65" rx="6" fill="#ecfdf5" stroke="#059669"/>
+            <text x="442" y="182" fill="#065f46" font-size="12" font-weight="bold" text-anchor="middle">USP-NF</text>
+            <text x="442" y="200" fill="#334155" font-size="10" text-anchor="middle">US Standards</text>
+
+            <rect x="550" y="105" width="200" height="36" rx="6" fill="#7c2d12"/>
+            <text x="650" y="128" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">International (WHO)</text>
+            <rect x="550" y="155" width="200" height="65" rx="6" fill="#fff7ed" stroke="#c2410c"/>
+            <text x="650" y="182" fill="#9a3412" font-size="12" font-weight="bold" text-anchor="middle">Ph. Int. (WHO)</text>
+            <text x="650" y="200" fill="#334155" font-size="10" text-anchor="middle">Global Harmonization &amp; Essential Drugs</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Interactive Anatomy of a Prescription (Click Any Section to Inspect)</div>
+        <div class="grid-2">
+          <div style="border:2px solid #cbd5e1; border-radius:10px; padding:16px; background:#fffef0; font-family:Georgia, serif;">
+            <div class="rx-part" onclick="showRxDetail('prescriber')">
+              <strong>1. Prescriber Info:</strong> Dr. A. S. Deshmukh, M.D. (Med) | Reg. No: MMC-2019-4821 | Satara
+            </div>
+            <hr style="margin:6px 0; border-color:#e2e8f0;"/>
+            <div class="rx-part" onclick="showRxDetail('patient')">
+              <strong>2. Date &amp; Patient Info:</strong> Date: 14/12/2026 | Name: Master Rohan Patil | Age: 8 yrs | Wt: 24 kg
+            </div>
+            <hr style="margin:6px 0; border-color:#e2e8f0;"/>
+            <div class="rx-part" onclick="showRxDetail('superscription')">
+              <strong>3. Superscription:</strong> <span style="font-size:20px; font-weight:bold; color:#991b1b;">&#8478;</span> (Recipe)
+            </div>
+            <div class="rx-part" onclick="showRxDetail('inscription')">
+              <strong>4. Inscription:</strong><br/>
+              &nbsp;&nbsp;Paracetamol IP ................... 125 mg<br/>
+              &nbsp;&nbsp;Simple Syrup IP q.s. to ........ 5 mL
+            </div>
+            <div class="rx-part" onclick="showRxDetail('subscription')">
+              <strong>5. Subscription:</strong> <em>M. ft. mist. Mitte 60 mL.</em>
+            </div>
+            <div class="rx-part" onclick="showRxDetail('signatura')">
+              <strong>6. Signatura (Sig.):</strong> Take one teaspoonful (5 mL) three times a day after food.
+            </div>
+            <hr style="margin:6px 0; border-color:#e2e8f0;"/>
+            <div class="rx-part" onclick="showRxDetail('renewal')">
+              <strong>7. Renewal &amp; Signature:</strong> Do not repeat without order. | <em>Sd/- Dr. A. S. Deshmukh</em>
+            </div>
+          </div>
+
+          <div id="rxInspector" class="def-box" style="display:flex; flex-direction:column; justify-content:center;">
+            <span class="def-label">Interactive Prescription Inspector</span>
+            <p>Click any of the 7 parts on the sample prescription card on the left to inspect its legal significance, pharmacist verification duty, and potential dispensing errors.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ADAPTIVE ASSESSMENT -->
+    <section id="tab-assess" class="section-view">
+      <div class="hero-banner">
+        <div class="hero-eyebrow">FORMATIVE &amp; SUMMATIVE EVALUATION &bull; ADAPTIVE SCAFFOLDING</div>
+        <div class="hero-title">Unit I Competency Assessment &amp; Progress Tracker</div>
+        <div class="hero-sub">Enter your details below. If you miss a question, review the guided concept hint that appears and re-attempt to record your learning progression.</div>
+      </div>
+
+      <div class="student-bar">
+        <div class="input-group">
+          <label>Student Full Name</label>
+          <input type="text" id="stuName" placeholder="e.g., Sneha Jadhav" oninput="saveStudentMeta()"/>
+        </div>
+        <div class="input-group">
+          <label>Roll Number / PRN</label>
+          <input type="text" id="stuRoll" placeholder="e.g., BPH-2026-014" oninput="saveStudentMeta()"/>
+        </div>
+        <div class="input-group">
+          <label>Division / Batch</label>
+          <select id="stuBatch" onchange="saveStudentMeta()">
+            <option value="Batch A">First Year B.Pharm - Batch A</option>
+            <option value="Batch B">First Year B.Pharm - Batch B</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="quizContainer"></div>
+    </section>
+
+    <!-- TAB 5: FEEDBACK & NEP LOG -->
+    <section id="tab-feedback" class="section-view">
+      <div class="card">
+        <div class="card-title">NEP 2020 Experiential Reflection &amp; Student Feedback Log</div>
+        <p style="font-size:14px; color:var(--slate-600); margin-bottom:12px;">Document your key takeaway from studying an official Indian Pharmacopoeia monograph and inspecting prescriptions.</p>
+        <div class="input-group" style="margin-bottom:12px;">
+          <label>1. Which part of an IP Monograph or Prescription requires the highest vigilance by a dispensing pharmacist, and why?</label>
+          <textarea id="fbReflection" rows="3" placeholder="Write your clinical/pharmaceutical reflection here..."></textarea>
+        </div>
+        <div class="input-group" style="margin-bottom:12px;">
+          <label>2. Clarity of Interactive Diagrams &amp; Concept Hints (1 = Needs Improvement, 5 = Excellent)</label>
+          <select id="fbRating">
+            <option value="5">5 - Excellent (Concept hints helped me master difficult points)</option>
+            <option value="4">4 - Very Good</option>
+            <option value="3">3 - Good</option>
+            <option value="2">2 - Fair</option>
+            <option value="1">1 - Needs Improvement</option>
+          </select>
+        </div>
+        <button class="btn-report" onclick="saveFeedback()">Save Reflection to Student Report</button>
+        <span id="fbSavedMsg" style="margin-left:12px; font-size:13px; color:#047857; font-weight:700;"></span>
+      </div>
+    </section>
+
+    <!-- TAB 6: COURSE EXIT SURVEY -->
+    <section id="tab-exit" class="section-view">
+      <div class="card">
+        <div class="card-title">Unit I Course Outcome (CO1) Exit Survey (Indirect Attainment)</div>
+        <p style="font-size:14px; color:var(--slate-600); margin-bottom:14px;">Rate your confidence level (1 = Low to 5 = High) on the following CO1 competencies:</p>
+        <table>
+          <thead>
+            <tr><th>Competency Statement (Aligned to CO1)</th><th>Self-Rating (1–5)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>I can trace the historical milestones of pharmacy education, industry, and PCI legislation in India.</td>
+              <td><select id="exit1"><option value="5">5 - Strongly Agree</option><option value="4">4 - Agree</option><option value="3">3 - Neutral</option><option value="2">2 - Disagree</option></select></td>
+            </tr>
+            <tr>
+              <td>I can differentiate IP, BP, USP, BPC, International Pharmacopoeia, and NFI, and interpret a model IP monograph.</td>
+              <td><select id="exit2"><option value="5">5 - Strongly Agree</option><option value="4">4 - Agree</option><option value="3">3 - Neutral</option><option value="2">2 - Disagree</option></select></td>
+            </tr>
+            <tr>
+              <td>I can identify all parts of a prescription, decode Latin abbreviations, and execute error-free dispensing checks.</td>
+              <td><select id="exit3"><option value="5">5 - Strongly Agree</option><option value="4">4 - Agree</option><option value="3">3 - Neutral</option><option value="2">2 - Disagree</option></select></td>
+            </tr>
+          </tbody>
+        </table>
+        <button class="btn-report" style="margin-top:10px;" onclick="saveExitSurvey()">Submit Exit Survey</button>
+        <span id="exitSavedMsg" style="margin-left:12px; font-size:13px; color:#047857; font-weight:700;"></span>
+      </div>
+    </section>
+
+    <!-- TAB 7: CO-PO ATTAINMENT -->
+    <section id="tab-copo" class="section-view">
+      <div class="card">
+        <div class="card-title">CO1–PO Articulation &amp; Live Attainment Matrix (NBA / NAAC Standard)</div>
+        <table>
+          <thead>
+            <tr><th>CO</th><th>PO1 (Pharmacy Knowledge)</th><th>PO4 (Modern Tool Usage)</th><th>PO6 (Pharmacist &amp; Society)</th><th>PO8 (Ethics)</th><th>PO11 (Lifelong Learning)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>CO1</strong></td><td>3 (High)</td><td>2 (Moderate)</td><td>3 (High)</td><td>3 (High)</td><td>2 (Moderate)</td></tr>
+          </tbody>
+        </table>
+        <div id="copoLiveSummary" class="def-box" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 8: WRONG-TO-RIGHT ATTEMPT AUDIT LEDGER -->
+    <section id="tab-ledger" class="section-view">
+      <div class="card">
+        <div class="card-title">Question-by-Question Telemetry &amp; Self-Correction Ledger</div>
+        <p style="font-size:13.5px; color:var(--slate-600); margin-bottom:12px;">
+          Tracks initial errors that were subsequently corrected after concept review, evidencing authentic learner progression without labeling students.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Q#</th>
+              <th>Topic &amp; Bloom's Level</th>
+              <th>Attempt Sequence</th>
+              <th>Learning Trajectory Status</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 9: CUMULATIVE OFFICIAL REPORT -->
+    <section id="tab-report" class="section-view">
+      <div class="card">
+        <div class="card-title">
+          <span>Official Unit I Student Competency &amp; Learning Progression Report</span>
+          <button class="btn-report no-print" onclick="window.print()">Print / Save Official PDF</button>
+        </div>
+        <div id="reportOutput"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       MODULAR UNIT DATA OBJECT (REPLACE THIS OBJECT FOR UNITS II, III, IV, V)
+       ========================================================================= */
+    const UNIT_QUESTIONS = [
+      {
+        id: "Q1",
+        topic: "History of Pharmacy in India",
+        bt: "BT1 (Remember)",
+        text: "Who is revered as the 'Father of Indian Pharmacy Education' for initiating the first B.Pharm degree course at Banaras Hindu University (BHU) in 1937?",
+        options: [
+          "Acharya Prafulla Chandra Ray",
+          "Prof. Mahadeva Lal Schroff",
+          "Col. Sir Ram Nath Chopra",
+          "Dr. B. N. Ghosh"
+        ],
+        correctIndex: 1,
+        hint: "Concept Review: While Acharya P.C. Ray founded Bengal Chemical (1901) and Col. Chopra chaired the Drugs Enquiry Committee (1930), Prof. M. L. Schroff pioneered university-level B.Pharm education at BHU in 1937."
+      },
+      {
+        id: "Q2",
+        topic: "Official Compendia & Standards",
+        bt: "BT2 (Understand)",
+        text: "Which official publication published by the Indian Pharmacopoeia Commission (IPC) serves as a guidance manual for clinicians and pharmacists on rational prescribing, therapeutic indications, and adverse drug reactions rather than manufacturing assay standards?",
+        options: [
+          "Indian Pharmacopoeia (IP)",
+          "British Pharmaceutical Codex (BPC)",
+          "National Formulary of India (NFI)",
+          "United States Pharmacopeia (USP)"
+        ],
+        correctIndex: 2,
+        hint: "Concept Review: IP sets legally enforceable manufacturing & quality standards (monographs), whereas the National Formulary of India (NFI) guides rational clinical prescribing and dosage selection."
+      },
+      {
+        id: "Q3",
+        topic: "Anatomy of a Prescription",
+        bt: "BT3 (Apply)",
+        text: "In a standard prescription, the section containing the names and exact quantities of active ingredients and vehicles to be compounded is legally termed the:",
+        options: [
+          "Superscription",
+          "Inscription",
+          "Subscription",
+          "Signatura"
+        ],
+        correctIndex: 1,
+        hint: "Concept Review: Superscription is the 'Rx' symbol; Inscription is the body of the prescription listing ingredients & quantities; Subscription gives compounding directions to the pharmacist; Signatura gives patient instructions."
+      },
+      {
+        id: "Q4",
+        topic: "Prescription Latin Terminology",
+        bt: "BT3 (Apply)",
+        text: "A physician writes '1 tab b.i.d. p.c.' on an outpatient prescription. How should the pharmacist counsel the patient to take the medicine?",
+        options: [
+          "One tablet twice daily before meals",
+          "One tablet twice daily after meals",
+          "One tablet four times daily at bedtime",
+          "One tablet every alternate day with water"
+        ],
+        correctIndex: 1,
+        hint: "Concept Review: 'b.i.d.' (bis in die) = twice a day; 'p.c.' (post cibos) = after meals ('a.c.' = ante cibos / before meals)."
+      },
+      {
+        id: "Q5",
+        topic: "Model IP Monograph Structure",
+        bt: "BT4 (Analyze)",
+        text: "During quality control testing of Paracetamol Tablets IP, an analyst checks the 'Category', 'Identification', 'Dissolution', and 'Assay' sections. Together, these structured specifications constitute a pharmacopoeial:",
+        options: [
+          "General Notice",
+          "Monograph",
+          "Appendix",
+          "Formulary Index"
+        ],
+        correctIndex: 1,
+        hint: "Concept Review: A Monograph is the complete individual standard entry for a specific API or dosage form in the IP, defining its title, formula, category, solubility, identification, tests, assay, and storage."
+      },
+      {
+        id: "Q6",
+        topic: "Scope of Pharmacy Profession",
+        bt: "BT2 (Understand)",
+        text: "Monitoring Adverse Drug Reactions (ADRs), participating in ward rounds, and advising physicians on Therapeutic Drug Monitoring (TDM) are primary responsibilities of a:",
+        options: [
+          "Community Retail Pharmacist",
+          "Clinical / Hospital Pharmacist",
+          "Packaging Validation Officer",
+          "Pharmaceutical Sales Representative"
+        ],
+        correctIndex: 1,
+        hint: "Concept Review: Clinical Pharmacists work directly within hospital patient-care teams to optimize therapy, monitor ADRs, and prevent drug-drug interactions."
+      },
+      {
+        id: "Q7",
+        topic: "Corporate & Industrial Pharmacy Roles",
+        bt: "BT2 (Understand)",
+        text: "Translating clinical diagnoses, symptoms, and adverse events into standardized international terminologies (such as MedDRA or ICD-10) for clinical trials and healthcare data systems is primarily the responsibility of:",
+        options: [
+          "Medical Coding & Healthcare Data Specialists",
+          "Tablet Compression Machine Operators",
+          "Suppository Mould Calibration Technicians",
+          "Retail Counter Cashiers"
+        ],
+        correctIndex: 0,
+        hint: "Concept Bridge: Medical Coding converts clinical/safety records into standardized international codes (like MedDRA/ICD-10), while Pharmacovigilance (PV) monitors and evaluates drug safety/ADRs."
+      },
+      {
+        id: "Q8",
+        topic: "Pharmacopoeia Components & Annexures",
+        bt: "BT2 (Understand)",
+        text: "In a pharmacopoeia such as the Indian Pharmacopoeia (IP), where are standardized laboratory procedures like Dissolution Tests, Limit Tests, Chromatography (HPLC/TLC), and Sterility Tests explained in detail?",
+        options: [
+          "General Chapters & Appendices (Annexures)",
+          "Only on the outer dust jacket",
+          "Inside the price list table",
+          "Inside the patient prescription pad"
+        ],
+        correctIndex: 0,
+        hint: "Concept Bridge: Individual monographs state which test applies to a drug, while the General Chapters & Appendices (Annexures) give the step-by-step analytical methods and apparatus rules."
+      },
+      {
+        id: "Q9",
+        topic: "Prescription Errors — Decimal & Leading Zero",
+        bt: "BT3 (Apply)",
+        text: "Why is writing '.5 mg' without a leading zero considered a high-risk prescription error in pharmacy practice?",
+        options: [
+          "The decimal point can easily be missed, causing a patient to take 5 mg instead of 0.5 mg (a 10-fold overdose)",
+          "It makes the tablet dissolve too slowly in water",
+          "It converts a solid tablet into a syrup",
+          "It is only valid for veterinary animals"
+        ],
+        correctIndex: 0,
+        hint: "Concept Bridge: Always write a leading zero before a decimal (0.5 mg) so the decimal point is clearly visible, and never use a trailing zero (write 5 mg, not 5.0 mg)."
+      },
+      {
+        id: "Q10",
+        topic: "Pharmacovigilance & IPR Roles",
+        bt: "BT4 (Analyze)",
+        text: "A pharmaceutical company wants to protect a newly invented controlled-release tablet formulation legally while also tracking post-market side effects reported by hospitals. Which two functions handle these tasks?",
+        options: [
+          "Intellectual Property Rights (IPR) for patent protection and Pharmacovigilance (PV) for drug safety/ADR monitoring",
+          "Janitor services and canteen management",
+          "Printing shipping cartons only",
+          "Setting retail shop rent"
+        ],
+        correctIndex: 0,
+        hint: "Concept Bridge: IPR protects inventions through patents/trademarks, while Pharmacovigilance (PV) tracks and evaluates Adverse Drug Reactions (ADRs) to keep patients safe."
+      },
+      {
+        id: "Q11",
+        topic: "Back Index & Monograph Lookup",
+        bt: "BT1 (Remember)",
+        text: "Which section at the end of a pharmacopoeia helps an analyst quickly locate a drug, synonym, or test method across volumes and pages?",
+        options: [
+          "The Back Index",
+          "The blank inner cover",
+          "The pharmacist's dispensing register",
+          "The patient's discharge summary"
+        ],
+        correctIndex: 0,
+        hint: "Concept Bridge: The Front Index/Contents gives the overall structure and updates, while the Back Index provides a detailed alphabetical lookup of drugs, synonyms, and methods."
+      }
+    ];
+
+    /* STATE MANAGEMENT (STORED IN LOCALSTORAGE) */
+    let appState = JSON.parse(localStorage.getItem('agcop_unit1_state')) || {
+      student: { name: '', roll: '', batch: 'Batch A' },
+      attempts: {},
+      feedback: { reflection: '', rating: '5' },
+      exitSurvey: { c1: '5', c2: '5', c3: '5' }
+    };
+
+    function persist() {
+      localStorage.setItem('agcop_unit1_state', JSON.stringify(appState));
+      renderLedgerAndReport();
+    }
+
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) {
+        btnEl.classList.add('active');
+      } else {
+        const matchingBtn = document.querySelector(`.nav-btn[onclick*="'${tabId}'"]`);
+        if (matchingBtn) matchingBtn.classList.add('active');
+      }
+      renderLedgerAndReport();
+    }
+
+    /* PRESCRIPTION INTERACTIVE INSPECTOR */
+    const RX_DETAILS = {
+      prescriber: "<strong>1. Prescriber Information:</strong> Verifies authenticity and legal authority of the Registered Medical Practitioner (RMP) via State Medical Council registration number and clinic address.",
+      patient: "<strong>2. Date &amp; Patient Demographics:</strong> Date prevents misuse of outdated prescriptions (especially Schedule H/H1/X). Age and body weight (8 yrs, 24 kg) allow the pharmacist to verify pediatric dose safety (Posology check).",
+      superscription: "<strong>3. Superscription (Rx):</strong> Derived from Latin <em>Recipe</em> ('Take thou'), historically an invocation to Jupiter for healing; legally marks the start of the medication order.",
+      inscription: "<strong>4. Inscription (Body of Prescription):</strong> Lists the active medicament (Paracetamol IP 125 mg) and vehicle (Simple Syrup IP q.s. to 5 mL). Pharmacists check for physical/chemical incompatibilities here.",
+      subscription: "<strong>5. Subscription:</strong> Directions to the pharmacist (<em>Misce fiat mistura, Mitte 60 mL</em> = Mix and make a mixture, send 60 mL).",
+      signatura: "<strong>6. Signatura (Sig.):</strong> Derived from <em>Signa</em> ('Mark thou'). Translated by the pharmacist into clear vernacular instructions on the container label for the patient/caregiver.",
+      renewal: "<strong>7. Renewal Instructions &amp; Signature:</strong> Prevents unauthorized refilling of habit-forming or prescription-only medicines. Hand-written or verified digital signature makes the document legally valid."
+    };
+
+    function showRxDetail(partKey) {
+      document.getElementById('rxInspector').innerHTML = `<span class="def-label">Pharmacist Verification Protocol</span><p style="font-size:14px;">${RX_DETAILS[partKey]}</p>`;
+    }
+
+    /* ADAPTIVE QUIZ RENDERING & TELEMETRY */
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+
+      UNIT_QUESTIONS.forEach((q) => {
+        const record = appState.attempts[q.id] || { history: [], solved: false, firstTryCorrect: false };
+        const card = document.createElement('div');
+        card.className = 'q-card';
+
+        let statusBadge = `<span class="status-pill st-pending">Not Attempted</span>`;
+        if (record.solved && record.firstTryCorrect) {
+          statusBadge = `<span class="status-pill st-first">Mastered on 1st Attempt</span>`;
+        } else if (record.solved && !record.firstTryCorrect) {
+          statusBadge = `<span class="status-pill st-corrected">Self-Corrected (Wrong &rarr; Right)</span>`;
+        } else if (record.history.length > 0 && !record.solved) {
+          statusBadge = `<span class="status-pill st-pending">Reviewing Concept Hint...</span>`;
+        }
+
+        let optionsHtml = q.options.map((opt, optIdx) => {
+          let cls = 'opt-btn';
+          const wasTried = record.history.includes(optIdx);
+          if (wasTried && optIdx === q.correctIndex) {
+            cls += record.firstTryCorrect ? ' selected-correct' : ' self-corrected';
+          } else if (wasTried && optIdx !== q.correctIndex) {
+            cls += ' selected-wrong';
+          }
+          const marker = wasTried ? (optIdx === q.correctIndex ? ' &#10003;' : ' &#10007; (Initial Attempt)') : '';
+          return `<button class="${cls}" onclick="handleAnswer('${q.id}', ${optIdx})">${String.fromCharCode(65 + optIdx)}. ${opt}${marker}</button>`;
+        }).join('');
+
+        const showHint = record.history.length > 0 && (!record.firstTryCorrect);
+
+        card.innerHTML = `
+          <div class="card-title">
+            <span>${q.id}. ${q.topic} <span class="bt-badge">${q.bt}</span></span>
+            ${statusBadge}
+          </div>
+          <p style="font-size:14.5px; font-weight:600; margin-bottom:10px;">${q.text}</p>
+          <div>${optionsHtml}</div>
+          <div class="scaffold-box" style="display:${showHint ? 'block' : 'none'};">
+            <strong>Guided Concept Bridge:</strong> ${q.hint}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function handleAnswer(qId, optIdx) {
+      const q = UNIT_QUESTIONS.find(item => item.id === qId);
+      if (!appState.attempts[qId]) {
+        appState.attempts[qId] = { history: [], solved: false, firstTryCorrect: false };
+      }
+      const rec = appState.attempts[qId];
+      if (rec.solved) return;
+
+      if (!rec.history.includes(optIdx)) {
+        rec.history.push(optIdx);
+      }
+      if (optIdx === q.correctIndex) {
+        rec.solved = true;
+        rec.firstTryCorrect = (rec.history.length === 1);
+      }
+      persist();
+      renderQuiz();
+    }
+
+    function saveStudentMeta() {
+      appState.student.name = document.getElementById('stuName').value;
+      appState.student.roll = document.getElementById('stuRoll').value;
+      appState.student.batch = document.getElementById('stuBatch').value;
+      persist();
+    }
+
+    function saveFeedback() {
+      appState.feedback.reflection = document.getElementById('fbReflection').value;
+      appState.feedback.rating = document.getElementById('fbRating').value;
+      persist();
+      document.getElementById('fbSavedMsg').textContent = "Saved to Official Report!";
+    }
+
+    function saveExitSurvey() {
+      appState.exitSurvey = {
+        c1: document.getElementById('exit1').value,
+        c2: document.getElementById('exit2').value,
+        c3: document.getElementById('exit3').value
+      };
+      persist();
+      document.getElementById('exitSavedMsg').textContent = "Exit Survey Recorded!";
+    }
+
+    /* LEDGER & CUMULATIVE REPORT RENDERING */
+    function renderLedgerAndReport() {
+      const tbody = document.getElementById('ledgerBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      let firstTryCount = 0;
+      let selfCorrectedCount = 0;
+
+      UNIT_QUESTIONS.forEach(q => {
+        const rec = appState.attempts[q.id] || { history: [], solved: false, firstTryCorrect: false };
+        let pathText = "Not attempted yet";
+        let statusHtml = `<span class="status-pill st-pending">Pending</span>`;
+
+        if (rec.history.length > 0) {
+          pathText = rec.history.map(i => `Option ${String.fromCharCode(65 + i)}`).join(" &rarr; ");
+        }
+
+        if (rec.solved && rec.firstTryCorrect) {
+          firstTryCount++;
+          statusHtml = `<span class="status-pill st-first">Direct Mastery (1st Attempt)</span>`;
+        } else if (rec.solved && !rec.firstTryCorrect) {
+          selfCorrectedCount++;
+          statusHtml = `<span class="status-pill st-corrected">Growth Trajectory: Self-Corrected</span>`;
+        }
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${q.id}</strong></td>
+            <td>${q.topic} (${q.bt})</td>
+            <td>${pathText}</td>
+            <td>${statusHtml}</td>
+          </tr>
+        `;
+      });
+
+      const totalQ = UNIT_QUESTIONS.length;
+      const totalSolved = firstTryCount + selfCorrectedCount;
+      const directScorePct = Math.round((totalSolved / totalQ) * 100);
+      const exitAvg = ((Number(appState.exitSurvey.c1) + Number(appState.exitSurvey.c2) + Number(appState.exitSurvey.c3)) / 3).toFixed(2);
+      const indirectPct = Math.round((exitAvg / 5) * 100);
+      const finalCo1Attainment = Math.round(0.8 * directScorePct + 0.2 * indirectPct);
+
+      document.getElementById('copoLiveSummary').innerHTML = `
+        <span class="def-label">Live CO1 Attainment Computation (80% Direct + 20% Indirect)</span>
+        Direct Mastery Score: <strong>${directScorePct}%</strong> (${totalSolved}/${totalQ} competencies mastered, including <strong>${selfCorrectedCount}</strong> self-corrected growth items) |
+        Indirect Exit Survey Score: <strong>${indirectPct}%</strong> (${exitAvg}/5.0) |
+        <strong>Net CO1 Attainment: ${finalCo1Attainment}%</strong>
+      `;
+
+      document.getElementById('reportOutput').innerHTML = `
+        <div style="border:1px solid #cbd5e1; border-radius:10px; padding:18px; background:#f8fafc; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div>
+              <p><strong>Student Name:</strong> ${appState.student.name || 'Not Entered'}</p>
+              <p><strong>Roll No / PRN:</strong> ${appState.student.roll || 'Not Entered'} | <strong>Batch:</strong> ${appState.student.batch}</p>
+            </div>
+            <div>
+              <p><strong>Subject:</strong> B.Pharm Pharmaceutics-I (Unit I)</p>
+              <p><strong>Academic Year:</strong> ${document.getElementById('acadYear').value} | <strong>Mentor:</strong> Dr. K. M. Karande</p>
+            </div>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Performance Metric</th>
+              <th>Count / Score</th>
+              <th>Pedagogical Interpretation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>First-Attempt Direct Mastery</td>
+              <td><strong>${firstTryCount} / ${totalQ}</strong></td>
+              <td>Immediate conceptual recall &amp; analytical execution.</td>
+            </tr>
+            <tr style="background:#fffbeb;">
+              <td><strong>Self-Corrected Progression (Wrong &rarr; Right)</strong></td>
+              <td><strong>${selfCorrectedCount} / ${totalQ}</strong></td>
+              <td>Successfully utilized guided concept bridge to overcome initial misconception.</td>
+            </tr>
+            <tr>
+              <td>Net CO1 Direct Competency Mastery</td>
+              <td><strong>${directScorePct}%</strong></td>
+              <td>Combined mastery after formative scaffolding.</td>
+            </tr>
+            <tr>
+              <td>CO1 Indirect Attainment (Exit Survey)</td>
+              <td><strong>${indirectPct}% (${exitAvg}/5)</strong></td>
+              <td>Student self-efficacy rating across CO1 descriptors.</td>
+            </tr>
+            <tr style="background:#eff6ff;">
+              <td><strong>Overall CO1 Attainment Index (80:20)</strong></td>
+              <td><strong>${finalCo1Attainment}%</strong></td>
+              <td><strong>${finalCo1Attainment >= 70 ? 'Target Attained (Level 3)' : 'In Progress — Continue Guided Review'}</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="def-box" style="margin-top:14px;">
+          <span class="def-label">Student NEP 2020 Experiential Reflection</span>
+          <p>${appState.feedback.reflection || 'No reflection submitted yet.'}</p>
+        </div>
+      `;
+    }
+
+    /* INITIALIZE ON LOAD */
+    window.onload = function() {
+      document.getElementById('stuName').value = appState.student.name || '';
+      document.getElementById('stuRoll').value = appState.student.roll || '';
+      document.getElementById('stuBatch').value = appState.student.batch || 'Batch A';
+      document.getElementById('fbReflection').value = appState.feedback.reflection || '';
+      document.getElementById('fbRating').value = appState.feedback.rating || '5';
+      document.getElementById('exit1').value = appState.exitSurvey.c1 || '5';
+      document.getElementById('exit2').value = appState.exitSurvey.c2 || '5';
+      document.getElementById('exit3').value = appState.exitSurvey.c3 || '5';
+      renderQuiz();
+      renderLedgerAndReport();
+    };
+  </script>
+</body>
+</html>

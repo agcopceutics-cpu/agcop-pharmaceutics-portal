@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharmaceutics Course Portal | AGCOP Satara</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.35), transparent 45%),
+                  radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.22), transparent 40%),
+                  linear-gradient(135deg, #1e0b46 0%, #3b0764 48%, #581c87 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(233, 213, 255, 0.24);
+    }
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(251, 191, 36, 0.65);
+      transform: translateY(-2px);
+    }
+    .filter-btn.active {
+      background: #fbbf24;
+      color: #2e1065;
+      border-color: #fbbf24;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-purple-950">
+  <header class="border-b border-purple-300/20 bg-purple-950/50 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4">
+        <div class="bg-white p-1.5 rounded-2xl shadow-lg shrink-0">
+          <img src="assets/set-sawkar-logo.jpg" alt="SET Sawkar Institutes Satara Logo" class="h-16 w-auto object-contain" />
+        </div>
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-amber-300">Samarth Education Trust's</p>
+          <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-white">
+            Arvind Gavali College of Pharmacy, Satara
+          </h1>
+          <p class="text-xs sm:text-sm text-purple-200 mt-0.5">
+            <span class="font-semibold text-white">Dr. Kailas Karande</span>, Professor, Dept. of Pharmaceutics, AGCOP, Satara
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-7">
+    <section class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold">
+          <span>🎓</span> Semester-Wise Course Repository
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-3">
+          Pharmaceutical Sciences Courses, Labs &amp; Modules
+        </h2>
+        <p class="text-sm text-purple-100/90 mt-2 max-w-3xl">
+          Organized by semester and specialization so additional theory courses, laboratories, and electives can be added without redesigning the portal.
+        </p>
+      </div>
+
+      <!-- Semester Filter Tabs -->
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter courses by semester">
+        <button type="button" data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl border border-purple-200/30 bg-white/10 text-xs font-extrabold transition">
+          All Courses
+        </button>
+        <button type="button" data-filter="sem-1" class="filter-btn px-3.5 py-2 rounded-xl border border-purple-200/30 bg-white/10 text-xs font-extrabold transition">
+          Semester I
+        </button>
+        <button type="button" data-filter="sem-2" class="filter-btn px-3.5 py-2 rounded-xl border border-purple-200/30 bg-white/10 text-xs font-extrabold transition">
+          Semester II
+        </button>
+        <button type="button" data-filter="research" class="filter-btn px-3.5 py-2 rounded-xl border border-purple-200/30 bg-white/10 text-xs font-extrabold transition">
+          Specialized &amp; Research
+        </button>
+      </div>
+    </section>
+
+    <section id="course-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+      <!-- Semester I: General Pharmacy Theory -->
+      <article data-group="sem-1" class="course-card glass-card rounded-2xl p-5 transition space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-purple-950">Semester I • Theory</span>
+          <span class="text-xs font-semibold text-purple-200">5 Units</span>
+        </div>
+        <h3 class="text-lg font-extrabold text-white">General Pharmacy, Theory Sem-I</h3>
+        <p class="text-xs text-purple-100/80">Core theoretical foundations organized unit-wise.</p>
+        <div class="grid grid-cols-5 gap-1.5 pt-1 text-center text-xs font-bold">
+          <a href="courses/sem-1/gp-theory/unit-1.html" class="py-1.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-purple-950 transition">U1</a>
+          <a href="courses/sem-1/gp-theory/unit-2.html" class="py-1.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-purple-950 transition">U2</a>
+          <a href="courses/sem-1/gp-theory/unit-3.html" class="py-1.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-purple-950 transition">U3</a>
+          <a href="courses/sem-1/gp-theory/unit-4.html" class="py-1.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-purple-950 transition">U4</a>
+          <a href="courses/sem-1/gp-theory/unit-5.html" class="py-1.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-purple-950 transition">U5</a>
+        </div>
+      </article>
+
+      <!-- Semester I: General Pharmacy Laboratory -->
+      <article data-group="sem-1" class="course-card glass-card rounded-2xl p-5 transition space-y-3 flex flex-col justify-between">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-400 text-purple-950">Semester I • Laboratory</span>
+            <span class="text-xs font-semibold text-purple-200">Practicals</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-white">General Pharmacy, Laboratory, Sem-I</h3>
+          <p class="text-xs text-purple-100/80">Compounding procedures, formulas, and practical manual.</p>
+        </div>
+        <a href="courses/sem-1/gp-experiments/manual-and-practicals.html" class="inline-flex items-center justify-center w-full py-2 rounded-xl bg-white/15 hover:bg-amber-400 hover:text-purple-950 text-xs font-extrabold transition">
+          Open Laboratory Manual →
+        </a>
+      </article>
+
+      <!-- Semester I: Basics of Python Programming -->
+      <article data-group="sem-1" class="course-card glass-card rounded-2xl p-5 transition space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-purple-950">Semester I • Theory</span>
+          <span class="text-xs font-semibold text-purple-200">5 Units</span>
+        </div>
+        <h3 class="text-lg font-extrabold text-white">Basics of Python Programming for Pharmaceutical Sciences, Theory, Sem-I</h3>
+        <div class="grid grid-cols-5 gap-1.5 pt-1 text-center text-xs font-bold">
+          <a href="courses/sem-1/python-pharma-theory/unit-1.html" class="py-1.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-purple-950 transition">U1</a>
+          <a href="courses/sem-1/python-pharma-theory/unit-2.html" class="py-1.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-purple-950 transition">U2</a>
+          <a href="courses/sem-1/python-pharma-theory/unit-3.html" class="py-1.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-purple-950 transition">U3</a>
+          <a href="courses/sem-1/python-pharma-theory/unit-4.html" class="py-1.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-purple-950 transition">U4</a>
+          <a href="courses/sem-1/python-pharma-theory/unit-5.html" class="py-1.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-purple-950 transition">U5</a>
+        </div>
+      </article>
+
+      <!-- Semester II: Applied Biostatistics and Data Analytics -->
+      <article data-group="sem-2" class="course-card glass-card rounded-2xl p-5 transition space-y-3 md:col-span-2 xl:col-span-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-300 text-purple-950">Semester II • Theory</span>
+          <span class="text-xs font-semibold text-purple-200">5 Units</span>
+        </div>
+        <h3 class="text-lg font-extrabold text-white">Applied Biostatistics and Data Analytics for Pharmaceutical Sciences, Sem-II</h3>
+        <p class="text-xs text-purple-100/80">Statistical methods, experimental interpretation, and data analytics modules.</p>
+        <div class="grid grid-cols-5 gap-2 pt-1 text-center text-xs font-bold max-w-md">
+          <a href="courses/sem-2/biostatistics-analytics/unit-1.html" class="py-1.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-purple-950 transition">Unit 1</a>
+          <a href="courses/sem-2/biostatistics-analytics/unit-2.html" class="py-1.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-purple-950 transition">Unit 2</a>
+          <a href="courses/sem-2/biostatistics-analytics/unit-3.html" class="py-1.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-purple-950 transition">Unit 3</a>
+          <a href="courses/sem-2/biostatistics-analytics/unit-4.html" class="py-1.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-purple-950 transition">Unit 4</a>
+          <a href="courses/sem-2/biostatistics-analytics/unit-5.html" class="py-1.5 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-purple-950 transition">Unit 5</a>
+        </div>
+      </article>
+
+      <!-- Specialized & Research: Design of Experiments -->
+      <article data-group="research" class="course-card glass-card rounded-2xl p-5 transition space-y-3 flex flex-col justify-between">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-violet-300 text-purple-950">Specialized &amp; Research</span>
+            <span class="text-xs font-semibold text-purple-200">B.Pharm • M.Pharm • Ph.D.</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-white">Course in Design of Experiments (DoE)</h3>
+          <p class="text-xs text-purple-100/80">Experimental design training for undergraduate, postgraduate, doctoral, and research learners.</p>
+        </div>
+        <a href="courses/specialized-research/design-of-experiments/doe-course.html" class="inline-flex items-center justify-center w-full py-2 rounded-xl bg-white/15 hover:bg-amber-400 hover:text-purple-950 text-xs font-extrabold transition">
+          Open DoE Course →
+        </a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="border-t border-purple-300/20 mt-12 py-5 text-center text-xs text-purple-200/80">
+    <p class="font-semibold text-white">Samarth Education Trust's Arvind Gavali College of Pharmacy, Satara</p>
+    <p class="mt-0.5">Dr. Kailas Karande, Professor, Dept. of Pharmaceutics, AGCOP, Satara</p>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.course-card');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        cards.forEach((card) => {
+          const show = filter === 'all' || card.dataset.group === filter;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
